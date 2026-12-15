@@ -28,7 +28,7 @@ assert(/data-idd-control hidden/.test(html), 'Slider must stay hidden until Java
 for (const id of ['idd-test', 'idd-roc', 'idd-gen']) {
   assert(html.includes(`aria-labelledby="${id}-title ${id}-desc"`), `Panel ${id} must be labelled by its title and description`);
 }
-for (const key of ['alpha', 'beta', 'fpr', 'tpr', 'temperature', 'precision', 'recall']) {
+for (const key of ['alpha', 'beta', 'fpr', 'tpr', 'temperature', 'precision', 'recall', 'samples', 'sample-note']) {
   assert(html.includes(`data-idd-out="${key}"`), `Static readout ${key} must render without JavaScript`);
 }
 assert(html.includes('class="idd-table"'), 'Comparison table must render');
@@ -45,5 +45,10 @@ const strict = model.metrics(1);
 const lenient = model.metrics(0);
 assert(strict.alpha < lenient.alpha && strict.beta > lenient.beta, 'Strictness must trade type I for type II error');
 assert(strict.precision > lenient.precision && strict.recall < lenient.recall, 'Strictness must trade recall for precision');
+
+assert.deepStrictEqual(model.samples(0.5).names, ['Mittens', 'Biscuit', 'Juniper'], 'Matched temperature must show varied cat names');
+assert(new Set(model.samples(1).names).size === 1, 'Strictest setting must show collapsed, repeated names');
+assert(model.samples(0).names.includes('Buddy the Labrador'), 'Most lenient setting must drift into class B');
+assert(html.includes('<th scope="row">Example</th>'), 'Comparison table must include the example row');
 
 console.log('PASS: tests/test-identity-difference-article-contract.js');

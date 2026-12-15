@@ -117,6 +117,7 @@ function readout(items) {
 function renderFigure() {
   const s = model.DEFAULT_STRICTNESS;
   const m = model.metrics(s);
+  const sample = model.samples(s);
   const panel = (n, title, svgHtml, readoutHtml) => '  <div class="idd-panel">\n'
     + '    <p class="idd-panel-title"><span class="idd-panel-number">' + n + '</span> ' + title + '</p>\n'
     + '    ' + svgHtml + '\n'
@@ -144,8 +145,8 @@ function renderFigure() {
       { label: 'Temperature τ', key: 'temperature', value: m.temperature.toFixed(2) },
       { swatch: 'spill', label: 'Precision (identity kept)', key: 'precision', value: pct(m.precision) },
       { swatch: 'missed', label: 'Recall (difference kept)', key: 'recall', value: pct(m.recall) }
-    ])) + '\n'
-    + '  <figcaption>The same two overlapping classes, read three ways. Moving toward strict lowers false positives, raises false negatives, and narrows the generator; moving toward lenient does the reverse. No setting removes both errors: that requires better-separated features, the higher ROC curve. Precision and recall in panel 3 are simplified: the share of generated samples inside the real class&#39;s 95% region, and the share of the real class inside the generator&#39;s.</figcaption>\n'
+    ]) + '\n    <p class="idd-readout idd-samples">Asked for cat names: <strong data-idd-out="samples">' + sample.names.join(' · ') + '</strong> <span data-idd-out="sample-note">(' + sample.note + ')</span></p>') + '\n'
+    + '  <figcaption>The same two overlapping classes, read three ways. Moving toward strict lowers false positives, raises false negatives, and narrows the generator; moving toward lenient does the reverse. No setting removes both errors: that requires better-separated features, the higher ROC curve. Precision and recall in panel 3 are simplified: the share of generated samples inside the real class&#39;s 95% region, and the share of the real class inside the generator&#39;s. The cat names are illustrative, not model output.</figcaption>\n'
     + '</figure>';
 }
 
@@ -155,6 +156,7 @@ const TABLE_ROWS = [
   ['Too strict', 'Type II: real effects missed', 'False negatives: unusual members rejected', 'Difference eliminated: low recall, collapse'],
   ['Too lenient', 'Type I: noise read as effect', 'False positives: look-alikes admitted', 'Identity dissolved: low precision, drift'],
   ['The knob', 'Threshold, α', 'Decision threshold', 'Temperature, truncation, guidance'],
+  ['Example', 'Drug trial: shelving a drug that works (II) vs approving one that does not (I)', 'Spam filter: a real invoice lost to spam vs phishing let through', 'Asked for cat names: “Whiskers, Whiskers, Whiskers” (too strict) vs “Mittens, Qwzx, Buddy the Labrador” (too lenient)'],
   ['What moves the curve', 'Larger effect or sample', 'Better features (higher d′)', 'Better representation of the class']
 ];
 

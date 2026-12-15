@@ -108,6 +108,20 @@
     };
   }
 
+  // Illustrative names, not model output: they show the two failure modes in a form readers recognise.
+  const SAMPLE_BANDS = [
+    { below: 0.65, names: ['Whiskers', 'Whiskers', 'Whiskers'], note: 'collapsed: difference eliminated' },
+    { below: 0.85, names: ['Whiskers', 'Mittens', 'Whiskers'], note: 'narrow: little variety' },
+    { below: 1.25, names: ['Mittens', 'Biscuit', 'Juniper'], note: 'varied, and all cat names' },
+    { below: 1.6, names: ['Juniper', 'Sir Pounce', 'Qwzx'], note: 'drifting: some names off the class' },
+    { below: Infinity, names: ['Qwzx', 'Buddy the Labrador', 'Rex'], note: 'dissolved: dog names from class B' }
+  ];
+
+  function samples(strictness) {
+    const tau = params(strictness).temperature;
+    return SAMPLE_BANDS.find((band) => tau < band.below);
+  }
+
   const rx = (fpr) => ROC.left + fpr * ROC.size;
   const ry = (tpr) => ROC.top + (1 - tpr) * ROC.size;
 
@@ -129,7 +143,7 @@
 
   const model = {
     MU_A, MU_B, SIGMA, BETTER_SEPARATION, X_MIN, X_MAX, SUPPORT_Z, DEFAULT_STRICTNESS, DENSITY, ROC,
-    normalPdf, normalCdf, params, metrics, dx, dy, rx, ry,
+    normalPdf, normalCdf, params, metrics, samples, dx, dy, rx, ry,
     curvePath, areaPath, testGeometry, generatorGeometry, rocPath, rocPoint
   };
 

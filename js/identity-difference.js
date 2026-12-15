@@ -30,7 +30,9 @@
     tpr: out('tpr'),
     temperature: out('temperature'),
     precision: out('precision'),
-    recall: out('recall')
+    recall: out('recall'),
+    samples: out('samples'),
+    sampleNote: out('sample-note')
   };
   const pct = (n) => (n * 100).toFixed(1) + '%';
 
@@ -60,10 +62,14 @@
     outputs.temperature.textContent = m.temperature.toFixed(2);
     outputs.precision.textContent = pct(m.precision);
     outputs.recall.textContent = pct(m.recall);
+    const sample = model.samples(s);
+    outputs.samples.textContent = sample.names.join(' · ');
+    outputs.sampleNote.textContent = '(' + sample.note + ')';
 
     input.setAttribute('aria-valuetext',
       'Type I error ' + pct(m.alpha) + ', type II error ' + pct(m.beta)
-      + ', generator precision ' + pct(m.precision) + ', recall ' + pct(m.recall));
+      + ', generator precision ' + pct(m.precision) + ', recall ' + pct(m.recall)
+      + ', sample cat names ' + sample.names.join(', '));
   }
 
   control.hidden = false;

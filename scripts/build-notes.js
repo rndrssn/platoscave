@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { htmlShell, navHtml } = require('./lib/page-shell');
 const productManagementHistory = require('../js/product-management-history-data');
+const { insertLvhscFigures } = require('./lib/lvhsc-figures');
 
 const ROOT = path.resolve(__dirname, '..');
 const NOTES_CONTENT_ROOT = path.join(ROOT, 'content', 'notes');
@@ -719,6 +720,14 @@ function writeArticlePage(article) {
         }
       }
     : null;
+  const lvhscExperience = article.slug === 'lowvolumehighsoftware'
+    ? {
+        mainClass: 'main--narrow',
+        styles: ['css/pages/lvhsc-article.css'],
+        scripts: [],
+        transformBody: insertLvhscFigures
+      }
+    : null;
 
   writeWritingPage(article, {
     collectionTitle: 'Articles',
@@ -728,7 +737,7 @@ function writeArticlePage(article) {
     backLabelAria: 'Back to Articles',
     backLabelFull: '&larr; Back to Articles',
     backLabelShort: '&larr; Articles',
-    articleExperience: productManagementExperience,
+    articleExperience: productManagementExperience || lvhscExperience,
     secondaryFooterLink: {
       href: '../../notes/',
       ariaLabel: 'Back to Notes',

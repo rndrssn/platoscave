@@ -32,7 +32,9 @@
     "label": "decision making",
     "slug": "decision-making",
     "notes": [],
-    "articles": [],
+    "articles": [
+      "identity-and-difference"
+    ],
     "modules": [
       "03-garbage-can"
     ]
@@ -73,6 +75,15 @@
       "cost-overruns"
     ],
     "articles": [],
+    "modules": []
+  },
+  {
+    "label": "machine learning",
+    "slug": "machine-learning",
+    "notes": [],
+    "articles": [
+      "identity-and-difference"
+    ],
     "modules": []
   },
   {
@@ -121,7 +132,9 @@
     "notes": [
       "cost-overruns"
     ],
-    "articles": [],
+    "articles": [
+      "identity-and-difference"
+    ],
     "modules": []
   },
   {

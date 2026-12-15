@@ -1,0 +1,168 @@
+/* Identity-and-difference article: three-panel interactive figure (test, classifier ROC, generator). */
+.idd-figure {
+  margin: 2.5rem 0 3rem;
+  padding: 1.25rem 0 1rem;
+  border-block: 1px solid var(--ink-ghost);
+}
+
+.idd-control {
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+}
+
+.idd-control[hidden] { display: none; }
+
+.note-content .idd-figure .idd-control-label,
+.note-content .idd-figure .idd-panel-title {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.idd-control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.idd-control-end {
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  color: var(--ink-mid);
+}
+
+.idd-range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--rust);
+}
+
+.note-content .idd-figure .idd-control-note,
+.note-content .idd-figure .idd-readout,
+.idd-figure figcaption {
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  line-height: 1.55;
+  color: var(--ink-mid);
+}
+
+.note-content .idd-figure .idd-control-note { margin: 0.5rem 0 0; }
+
+.idd-panel {
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+}
+
+.idd-panel-number {
+  display: inline-block;
+  min-width: 1.4em;
+  color: var(--rust);
+}
+
+.idd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.note-content .idd-figure .idd-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.4rem 0 0;
+}
+
+.idd-readout strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.idd-swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  vertical-align: -0.05em;
+}
+
+.idd-swatch--alpha,
+.idd-swatch--spill { background: var(--rust); }
+.idd-swatch--beta,
+.idd-swatch--missed { background: var(--slate-light); }
+
+.idd-figure figcaption {
+  max-width: 64ch;
+  margin: 0.5rem auto 0;
+}
+
+.idd-svg text {
+  font-family: var(--mono);
+  fill: var(--ink-mid);
+}
+
+.idd-label { font-size: 13px; fill: var(--ink); }
+.idd-label--ghost { fill: var(--ink-faint); }
+.idd-note { font-size: 12px; }
+.idd-anchor-mid { text-anchor: middle; }
+.idd-anchor-end { text-anchor: end; }
+
+.idd-axis { stroke: var(--ink-mid); stroke-width: 1.25; }
+.idd-frame { fill: none; stroke: var(--ink-ghost); stroke-width: 1; }
+.idd-chance { stroke: var(--ink-ghost); stroke-width: 1; stroke-dasharray: 3 4; }
+.idd-measure { stroke: var(--ink-faint); stroke-width: 1.25; }
+.idd-support { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 2 4; }
+.idd-threshold { stroke: var(--ink); stroke-width: 2; }
+
+.idd-curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+.idd-curve--b { stroke: var(--ink-mid); stroke-dasharray: 6 4; }
+.idd-curve--ghost { stroke: var(--ink-ghost); stroke-width: 1.5; }
+.idd-curve--generated { stroke: var(--rust); stroke-width: 2; stroke-dasharray: 5 3; }
+
+.idd-area { stroke: none; }
+.idd-area--alpha,
+.idd-area--spill { fill: var(--rust); fill-opacity: 0.32; }
+.idd-area--beta,
+.idd-area--missed { fill: var(--slate-light); fill-opacity: 0.32; }
+
+.idd-roc { fill: none; stroke: var(--ink); stroke-width: 2; }
+.idd-roc--better { stroke: var(--ink-faint); stroke-dasharray: 6 4; }
+.idd-roc-point { fill: var(--rust); stroke: var(--paper); stroke-width: 2; }
+
+.idd-table-wrap {
+  margin: 1.5rem 0 2rem;
+  overflow-x: auto;
+}
+
+.idd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  line-height: 1.45;
+  color: var(--ink-mid);
+}
+
+.idd-table caption {
+  margin-bottom: 0.5rem;
+  text-align: left;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.idd-table th,
+.idd-table td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--ink-ghost);
+  text-align: left;
+  vertical-align: top;
+}
+
+.idd-table thead th { color: var(--ink); }
+.idd-table tbody th { color: var(--ink); font-weight: 600; }

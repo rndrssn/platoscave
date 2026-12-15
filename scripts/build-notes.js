@@ -7,6 +7,7 @@ const path = require('path');
 const { htmlShell, navHtml } = require('./lib/page-shell');
 const productManagementHistory = require('../js/product-management-history-data');
 const { insertLvhscFigures } = require('./lib/lvhsc-figures');
+const { insertIdentityDifferenceFigure } = require('./lib/identity-difference-figure');
 
 const ROOT = path.resolve(__dirname, '..');
 const NOTES_CONTENT_ROOT = path.join(ROOT, 'content', 'notes');
@@ -672,8 +673,8 @@ function writeNotesIndex(notes) {
 }
 
 function writeArticlePage(article) {
-  const productManagementExperience = article.slug === 'product-management-intellectual-history'
-    ? {
+  const experiences = {
+    'product-management-intellectual-history': {
         mainClass: 'main--article-visual',
         styles: ['css/pages/product-management-history.css'],
         scripts: ['assets/vendor/d3.v7.min.js', 'js/product-management-history-data.js', 'js/product-management-history.js'],
@@ -718,16 +719,20 @@ function writeArticlePage(article) {
           if (!htmlBody.includes(marker)) throw new Error('Missing product management metro marker');
           return htmlBody.replace(marker, figure);
         }
-      }
-    : null;
-  const lvhscExperience = article.slug === 'lowvolumehighsoftware'
-    ? {
-        mainClass: 'main--narrow',
-        styles: ['css/pages/lvhsc-article.css'],
-        scripts: [],
-        transformBody: insertLvhscFigures
-      }
-    : null;
+      },
+    lowvolumehighsoftware: {
+      mainClass: 'main--narrow',
+      styles: ['css/pages/lvhsc-article.css'],
+      scripts: [],
+      transformBody: insertLvhscFigures
+    },
+    'identity-and-difference': {
+      mainClass: 'main--narrow',
+      styles: ['css/pages/identity-difference.css'],
+      scripts: ['js/identity-difference-model.js', 'js/identity-difference.js'],
+      transformBody: insertIdentityDifferenceFigure
+    }
+  };
 
   writeWritingPage(article, {
     collectionTitle: 'Articles',
@@ -737,7 +742,7 @@ function writeArticlePage(article) {
     backLabelAria: 'Back to Articles',
     backLabelFull: '&larr; Back to Articles',
     backLabelShort: '&larr; Articles',
-    articleExperience: productManagementExperience || lvhscExperience,
+    articleExperience: experiences[article.slug] || null,
     secondaryFooterLink: {
       href: '../../notes/',
       ariaLabel: 'Back to Notes',

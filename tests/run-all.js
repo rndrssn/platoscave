@@ -57,6 +57,7 @@ const tests = [
   'test-security-hardening-contract.js',
   'test-build-notes-link-sanitization.js',
   'test-lvhsc-article-contract.js',
+  'test-identity-difference-article-contract.js',
   'test-experience-skill-graph-security-contract.js',
   'test-experience-skill-shell-contract.js',
   'test-innerhtml-sink-contract.js',

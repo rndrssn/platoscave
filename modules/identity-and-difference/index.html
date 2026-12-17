@@ -1,0 +1,204 @@
+<!-- Identity and Difference module root (section 01): why no boundary between overlapping classes escapes both errors. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="When two classes share probability mass, every boundary between them misclassifies with positive probability. An interactive overview of the result, proved step by step in this module." />
+  <title>Identity and Difference · To the Bedrock</title>
+  <script src="../../theme.config.js"></script>
+  <script src="../../js/theme-bootstrap.js"></script>
+  <link rel="preload" href="../../assets/fonts/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/fonts.css" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/gc-viz.css" />
+  <link rel="stylesheet" href="../../css/pages.css" />
+  <link rel="stylesheet" href="../../css/pages/identity-difference-module.css" />
+  <link rel="icon" type="image/png" href="../../assets/images/doodles/skate_c.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/doodles/skate_c.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="nav-title" href="../../">To the Bedrock</a>
+    <nav class="main-nav">
+    <div class="nav-links" id="primary-nav">
+      <a class="nav-link" href="../../">Home</a>
+      <a class="nav-link" href="../../notes/">Notes</a>
+      <a class="nav-link nav-link--catalogue nav-link--active" href="../../modules/" aria-current="page">Catalogue</a>
+    </div>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu" aria-controls="primary-nav" aria-expanded="false">&#x22EF;</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main--narrow">
+    <div class="module-page iddm-page">
+      <a class="module-back-link" href="../" aria-label="Back to Catalogue"></a>
+      <a class="module-header-number module-context-number module-context-link" href="./">Identity and Difference</a>
+
+      <nav class="module-sub-nav" aria-label="Module sections">
+        <a class="module-sub-nav-link module-sub-nav-link--active" href="./" aria-current="page"><span class="module-sub-nav-number">01</span> Overview</a>
+        <span class="module-sub-nav-dot">&middot;</span>
+        <a class="module-sub-nav-link" href="./setup/"><span class="module-sub-nav-number">02</span> Setup</a>
+        <span class="module-sub-nav-dot">&middot;</span>
+        <a class="module-sub-nav-link" href="./derivation/"><span class="module-sub-nav-number">03</span> Derivation</a>
+        <span class="module-sub-nav-dot">&middot;</span>
+        <a class="module-sub-nav-link" href="./limits/"><span class="module-sub-nav-number">04</span> Limits</a>
+      </nav>
+
+      <header class="module-header">
+        <h1 class="module-header-title">Identity and Difference</h1>
+        <p class="module-header-body">
+          The article <a href="../../articles/identity-and-difference/">Identity and Difference</a> argued that hypothesis tests, classifiers and generative models share one trade-off: a boundary around a class whose members vary and whose neighbours resemble it cannot avoid both kinds of error. This module proves the claim and states the conditions under which it holds.
+        </p>
+        <p class="module-header-body">
+          It assumes basic probability: distributions, densities and integrals. Measure-theoretic terms are introduced one at a time in <a href="./setup/">Setup</a>, each with a worked example.
+        </p>
+      </header>
+
+      <article class="module-essay">
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="claim">The claim</h2>
+          <p class="essay-body">
+            Two classes, A and B, each produce observations. A boundary labels every possible observation as A or B. It makes two kinds of error: it can <strong>miss</strong> a member of A by labelling it B, and it can <strong>admit</strong> a member of B by labelling it A. The first loses part of A&rsquo;s variety; the second lets an outsider pass as a member.
+          </p>
+          <p class="essay-body">
+            The result proved in this module is:
+          </p>
+          <div class="iddm-statement iddm-statement--theorem">
+            <span class="iddm-statement-label">The result, informally</span>
+            <p class="essay-body">
+              If the two classes share any probability mass, then every boundary, however it is drawn, misses or admits with positive probability. The smallest total error any boundary can achieve equals the amount of shared mass, called the <em>overlap</em> and written <var>&eta;</var>. If the classes share no mass, a boundary with no errors exists.
+            </p>
+          </div>
+          <p class="essay-body">
+            The condition runs both ways: errors are unavoidable if and only if the overlap is positive. Variation within a class is not sufficient on its own, and neither is closeness between classes; <a href="./limits/">Limits</a> gives a counterexample for each.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="explore">The overlap on a line</h2>
+          <p class="essay-body">
+            The figure shows two classes on a line. Everything left of the vertical boundary is labelled A. The grey region is the overlap, the mass under both curves at once. The coloured regions are the errors of the current boundary.
+          </p>
+
+          <figure class="iddm-figure" data-iddm-explorer>
+            <div class="iddm-controls" data-iddm-controls hidden>
+              <div class="iddm-button-row" role="group" aria-label="Class shape">
+                <button type="button" class="iddm-button" data-iddm-shape="gaussian" aria-pressed="true">Unbounded (normal)</button>
+                <button type="button" class="iddm-button" data-iddm-shape="bounded" aria-pressed="false">Bounded (triangular)</button>
+              </div>
+              <div>
+                <label class="iddm-control-label" for="iddm-separation">Separation between class centres <span class="iddm-control-value" data-iddm-out="separation">2.2</span></label>
+                <input id="iddm-separation" class="iddm-range" type="range" min="0" max="6" step="0.1" value="2.2" data-iddm-input="separation" />
+              </div>
+              <div>
+                <label class="iddm-control-label" for="iddm-boundary">Boundary position <span class="iddm-control-value" data-iddm-out="boundary">1.1</span></label>
+                <input id="iddm-boundary" class="iddm-range" type="range" min="-3" max="8" step="0.1" value="1.1" data-iddm-input="boundary" />
+              </div>
+              <div class="iddm-button-row">
+                <button type="button" class="iddm-button" data-iddm-action="optimal">Move boundary to where the curves cross</button>
+              </div>
+            </div>
+
+            <svg class="iddm-svg" viewBox="0 0 540 176" role="img" aria-labelledby="iddm-explorer-title iddm-explorer-desc">
+              <title id="iddm-explorer-title">Two class densities, their overlap, and the errors of one boundary</title>
+              <desc id="iddm-explorer-desc">Class A is centred at zero and class B at the chosen separation. The region under both curves is shaded as the overlap. A vertical boundary labels everything to its left as A. The part of A to the right of the boundary is the missed mass; the part of B to its left is the admitted mass.</desc>
+              <path d="M30,150 L30,150 L34.1,150 L38.2,150 L42.3,150 L46.3,150 L50.4,150 L54.5,150 L58.6,150 L62.7,150 L66.8,150 L70.8,150 L74.9,150 L79,150 L83.1,150 L87.2,150 L91.3,150 L95.3,150 L99.4,150 L103.5,150 L107.6,150 L111.7,150 L115.8,150 L119.8,150 L123.9,150 L128,150 L132.1,150 L136.2,149.9 L140.3,149.9 L144.3,149.9 L148.4,149.8 L152.5,149.7 L156.6,149.6 L160.7,149.5 L164.8,149.3 L168.8,149 L172.9,148.6 L177,148.1 L181.1,147.4 L185.2,146.5 L189.2,145.5 L193.3,144.1 L197.4,142.4 L201.5,140.4 L205.6,137.9 L209.7,135 L213.8,131.6 L217.8,127.7 L221.9,123.3 L226,118.4 L230.1,113.1 L234.2,107.3 L238.3,101.3 L242.3,98.9 L246.4,105 L250.5,110.9 L254.6,116.4 L258.7,121.5 L262.8,126.1 L266.8,130.2 L270.9,133.8 L275,136.8 L279.1,139.5 L283.2,141.7 L287.3,143.5 L291.3,145 L295.4,146.2 L299.5,147.1 L303.6,147.8 L307.7,148.4 L311.8,148.8 L315.8,149.2 L319.9,149.4 L324,149.6 L328.1,149.7 L332.2,149.8 L336.3,149.9 L340.3,149.9 L344.4,149.9 L348.5,150 L352.6,150 L356.7,150 L360.8,150 L364.8,150 L368.9,150 L373,150 L377.1,150 L381.2,150 L385.3,150 L389.3,150 L393.4,150 L397.5,150 L401.6,150 L405.7,150 L409.7,150 L413.8,150 L417.9,150 L422,150 L426.1,150 L430.2,150 L434.3,150 L438.3,150 L442.4,150 L446.5,150 L450.6,150 L454.7,150 L458.8,150 L462.8,150 L466.9,150 L471,150 L475.1,150 L479.2,150 L483.3,150 L487.3,150 L491.4,150 L495.5,150 L499.6,150 L503.7,150 L507.8,150 L511.8,150 L515.9,150 L520,150 L520,150 Z" class="iddm-area iddm-area--overlap" data-iddm="overlap" />
+              <path d="M241.1,150 L241.1,96.9 L243.4,100.5 L245.7,104 L248.1,107.4 L250.4,110.7 L252.7,113.9 L255,117 L257.3,119.9 L259.7,122.7 L262,125.3 L264.3,127.7 L266.6,130 L269,132.1 L271.3,134.1 L273.6,135.9 L275.9,137.5 L278.3,139 L280.6,140.3 L282.9,141.5 L285.2,142.6 L287.6,143.6 L289.9,144.5 L292.2,145.2 L294.5,145.9 L296.9,146.5 L299.2,147 L301.5,147.5 L303.8,147.9 L306.2,148.2 L308.5,148.5 L310.8,148.7 L313.1,149 L315.5,149.1 L317.8,149.3 L320.1,149.4 L322.4,149.5 L324.8,149.6 L327.1,149.7 L329.4,149.7 L331.7,149.8 L334.1,149.8 L336.4,149.9 L338.7,149.9 L341,149.9 L343.3,149.9 L345.7,149.9 L348,150 L350.3,150 L352.6,150 L355,150 L357.3,150 L359.6,150 L361.9,150 L364.3,150 L366.6,150 L368.9,150 L371.2,150 L373.6,150 L375.9,150 L378.2,150 L380.5,150 L382.9,150 L385.2,150 L387.5,150 L389.8,150 L392.2,150 L394.5,150 L396.8,150 L399.1,150 L401.5,150 L403.8,150 L406.1,150 L408.4,150 L410.8,150 L413.1,150 L415.4,150 L417.7,150 L420.1,150 L422.4,150 L424.7,150 L427,150 L429.4,150 L431.7,150 L434,150 L436.3,150 L438.6,150 L441,150 L443.3,150 L445.6,150 L447.9,150 L450.3,150 L452.6,150 L454.9,150 L457.2,150 L459.6,150 L461.9,150 L464.2,150 L466.5,150 L468.9,150 L471.2,150 L473.5,150 L475.8,150 L478.2,150 L480.5,150 L482.8,150 L485.1,150 L487.5,150 L489.8,150 L492.1,150 L494.4,150 L496.8,150 L499.1,150 L501.4,150 L503.7,150 L506.1,150 L508.4,150 L510.7,150 L513,150 L515.4,150 L517.7,150 L520,150 L520,150 Z" class="iddm-area iddm-area--missed" data-iddm="missed" />
+              <path d="M30,150 L30,150 L31.8,150 L33.5,150 L35.3,150 L37,150 L38.8,150 L40.6,150 L42.3,150 L44.1,150 L45.8,150 L47.6,150 L49.3,150 L51.1,150 L52.9,150 L54.6,150 L56.4,150 L58.1,150 L59.9,150 L61.7,150 L63.4,150 L65.2,150 L66.9,150 L68.7,150 L70.5,150 L72.2,150 L74,150 L75.7,150 L77.5,150 L79.3,150 L81,150 L82.8,150 L84.5,150 L86.3,150 L88,150 L89.8,150 L91.6,150 L93.3,150 L95.1,150 L96.8,150 L98.6,150 L100.4,150 L102.1,150 L103.9,150 L105.6,150 L107.4,150 L109.2,150 L110.9,150 L112.7,150 L114.4,150 L116.2,150 L117.9,150 L119.7,150 L121.5,150 L123.2,150 L125,150 L126.7,150 L128.5,150 L130.3,150 L132,150 L133.8,150 L135.5,150 L137.3,149.9 L139.1,149.9 L140.8,149.9 L142.6,149.9 L144.3,149.9 L146.1,149.9 L147.9,149.8 L149.6,149.8 L151.4,149.8 L153.1,149.7 L154.9,149.7 L156.6,149.6 L158.4,149.6 L160.2,149.5 L161.9,149.4 L163.7,149.3 L165.4,149.2 L167.2,149.1 L169,149 L170.7,148.8 L172.5,148.6 L174.2,148.4 L176,148.2 L177.8,148 L179.5,147.7 L181.3,147.4 L183,147 L184.8,146.6 L186.5,146.2 L188.3,145.7 L190.1,145.2 L191.8,144.6 L193.6,144 L195.3,143.3 L197.1,142.6 L198.9,141.7 L200.6,140.8 L202.4,139.9 L204.1,138.8 L205.9,137.7 L207.7,136.5 L209.4,135.2 L211.2,133.8 L212.9,132.3 L214.7,130.8 L216.5,129.1 L218.2,127.3 L220,125.5 L221.7,123.5 L223.5,121.5 L225.2,119.4 L227,117.2 L228.8,114.9 L230.5,112.5 L232.3,110 L234,107.5 L235.8,104.9 L237.6,102.3 L239.3,99.6 L241.1,96.9 L241.1,150 Z" class="iddm-area iddm-area--admitted" data-iddm="admitted" />
+              <path d="M30,150 L32.5,150 L34.9,150 L37.4,150 L39.8,150 L42.3,150 L44.7,150 L47.2,150 L49.6,150 L52.1,150 L54.5,149.9 L56.9,149.9 L59.4,149.9 L61.8,149.9 L64.3,149.8 L66.8,149.8 L69.2,149.8 L71.7,149.7 L74.1,149.6 L76.6,149.5 L79,149.4 L81.5,149.3 L83.9,149.1 L86.4,148.9 L88.8,148.7 L91.3,148.4 L93.7,148.1 L96.1,147.8 L98.6,147.3 L101.1,146.8 L103.5,146.2 L106,145.6 L108.4,144.8 L110.9,143.9 L113.3,142.9 L115.8,141.8 L118.2,140.6 L120.7,139.2 L123.1,137.6 L125.6,135.9 L128,134 L130.5,132 L132.9,129.7 L135.4,127.3 L137.8,124.7 L140.3,121.9 L142.7,118.9 L145.2,115.8 L147.6,112.5 L150.1,109.1 L152.5,105.5 L155,101.8 L157.4,98.1 L159.9,94.3 L162.3,90.5 L164.8,86.6 L167.2,82.8 L169.7,79.1 L172.1,75.5 L174.5,72.1 L177,68.8 L179.5,65.8 L181.9,63 L184.4,60.5 L186.8,58.3 L189.2,56.4 L191.7,54.9 L194.2,53.8 L196.6,53.1 L199.1,52.8 L201.5,52.9 L204,53.4 L206.4,54.4 L208.9,55.7 L211.3,57.4 L213.8,59.4 L216.2,61.8 L218.7,64.4 L221.1,67.4 L223.6,70.6 L226,73.9 L228.5,77.5 L230.9,81.1 L233.4,84.9 L235.8,88.7 L238.3,92.5 L240.7,96.3 L243.2,100.1 L245.6,103.8 L248.1,107.4 L250.5,110.9 L253,114.3 L255.4,117.5 L257.9,120.5 L260.3,123.4 L262.8,126.1 L265.2,128.6 L267.7,130.9 L270.1,133.1 L272.6,135.1 L275,136.8 L277.5,138.5 L279.9,139.9 L282.4,141.3 L284.8,142.4 L287.3,143.5 L289.7,144.4 L292.2,145.2 L294.6,145.9 L297.1,146.6 L299.5,147.1 L302,147.6 L304.4,148 L306.8,148.3 L309.3,148.6 L311.8,148.8 L314.2,149 L316.7,149.2 L319.1,149.4 L321.6,149.5 L324,149.6 L326.5,149.7 L328.9,149.7 L331.4,149.8 L333.8,149.8 L336.3,149.9 L338.7,149.9 L341.2,149.9 L343.6,149.9 L346.1,149.9 L348.5,150 L351,150 L353.4,150 L355.8,150 L358.3,150 L360.8,150 L363.2,150 L365.7,150 L368.1,150 L370.6,150 L373,150 L375.5,150 L377.9,150 L380.3,150 L382.8,150 L385.3,150 L387.7,150 L390.2,150 L392.6,150 L395.1,150 L397.5,150 L400,150 L402.4,150 L404.9,150 L407.3,150 L409.7,150 L412.2,150 L414.7,150 L417.1,150 L419.6,150 L422,150 L424.5,150 L426.9,150 L429.4,150 L431.8,150 L434.3,150 L436.7,150 L439.2,150 L441.6,150 L444.1,150 L446.5,150 L449,150 L451.4,150 L453.9,150 L456.3,150 L458.8,150 L461.2,150 L463.7,150 L466.1,150 L468.6,150 L471,150 L473.5,150 L475.9,150 L478.4,150 L480.8,150 L483.3,150 L485.7,150 L488.2,150 L490.6,150 L493.1,150 L495.5,150 L498,150 L500.4,150 L502.9,150 L505.3,150 L507.8,150 L510.2,150 L512.7,150 L515.1,150 L517.6,150 L520,150" class="iddm-curve" data-iddm="curve-a" />
+              <path d="M30,150 L32.5,150 L34.9,150 L37.4,150 L39.8,150 L42.3,150 L44.7,150 L47.2,150 L49.6,150 L52.1,150 L54.5,150 L56.9,150 L59.4,150 L61.8,150 L64.3,150 L66.8,150 L69.2,150 L71.7,150 L74.1,150 L76.6,150 L79,150 L81.5,150 L83.9,150 L86.4,150 L88.8,150 L91.3,150 L93.7,150 L96.1,150 L98.6,150 L101.1,150 L103.5,150 L106,150 L108.4,150 L110.9,150 L113.3,150 L115.8,150 L118.2,150 L120.7,150 L123.1,150 L125.6,150 L128,150 L130.5,150 L132.9,150 L135.4,150 L137.8,149.9 L140.3,149.9 L142.7,149.9 L145.2,149.9 L147.6,149.8 L150.1,149.8 L152.5,149.7 L155,149.7 L157.4,149.6 L159.9,149.5 L162.3,149.4 L164.8,149.3 L167.2,149.1 L169.7,148.9 L172.1,148.7 L174.5,148.4 L177,148.1 L179.5,147.7 L181.9,147.2 L184.4,146.7 L186.8,146.1 L189.2,145.5 L191.7,144.7 L194.2,143.8 L196.6,142.8 L199.1,141.6 L201.5,140.4 L204,138.9 L206.4,137.4 L208.9,135.6 L211.3,133.7 L213.8,131.6 L216.2,129.3 L218.7,126.9 L221.1,124.3 L223.6,121.4 L226,118.4 L228.5,115.3 L230.9,112 L233.4,108.5 L235.8,104.9 L238.3,101.3 L240.7,97.5 L243.2,93.7 L245.6,89.9 L248.1,86 L250.5,82.3 L253,78.6 L255.4,75 L257.9,71.6 L260.3,68.3 L262.8,65.3 L265.2,62.6 L267.7,60.1 L270.1,58 L272.6,56.2 L275,54.7 L277.5,53.7 L279.9,53 L282.4,52.8 L284.8,53 L287.3,53.6 L289.7,54.5 L292.2,55.9 L294.6,57.7 L297.1,59.7 L299.5,62.2 L302,64.9 L304.4,67.9 L306.8,71.1 L309.3,74.5 L311.8,78 L314.2,81.7 L316.7,85.5 L319.1,89.3 L321.6,93.1 L324,96.9 L326.5,100.7 L328.9,104.4 L331.4,108 L333.8,111.5 L336.3,114.8 L338.7,118 L341.2,121 L343.6,123.8 L346.1,126.5 L348.5,129 L351,131.3 L353.4,133.4 L355.8,135.3 L358.3,137.1 L360.8,138.7 L363.2,140.2 L365.7,141.5 L368.1,142.6 L370.6,143.6 L373,144.5 L375.5,145.3 L377.9,146 L380.3,146.6 L382.8,147.2 L385.3,147.6 L387.7,148 L390.2,148.3 L392.6,148.6 L395.1,148.9 L397.5,149.1 L400,149.2 L402.4,149.4 L404.9,149.5 L407.3,149.6 L409.7,149.7 L412.2,149.7 L414.7,149.8 L417.1,149.8 L419.6,149.9 L422,149.9 L424.5,149.9 L426.9,149.9 L429.4,150 L431.8,150 L434.3,150 L436.7,150 L439.2,150 L441.6,150 L444.1,150 L446.5,150 L449,150 L451.4,150 L453.9,150 L456.3,150 L458.8,150 L461.2,150 L463.7,150 L466.1,150 L468.6,150 L471,150 L473.5,150 L475.9,150 L478.4,150 L480.8,150 L483.3,150 L485.7,150 L488.2,150 L490.6,150 L493.1,150 L495.5,150 L498,150 L500.4,150 L502.9,150 L505.3,150 L507.8,150 L510.2,150 L512.7,150 L515.1,150 L517.6,150 L520,150" class="iddm-curve iddm-curve--b" data-iddm="curve-b" />
+              <line x1="30" y1="150" x2="520" y2="150" class="iddm-axis" />
+              <line x1="241.1" y1="10" x2="241.1" y2="150" class="iddm-threshold" data-iddm="threshold" />
+              <text x="199.6" y="168" class="iddm-label iddm-anchor-mid" data-iddm="label-a">A</text>
+              <text x="282.5" y="168" class="iddm-label iddm-anchor-mid" data-iddm="label-b">B</text>
+            </svg>
+
+            <output class="iddm-readout" for="iddm-separation iddm-boundary">
+              <span><span class="iddm-swatch iddm-swatch--missed" aria-hidden="true"></span>Missed (A labelled B) <strong data-iddm-out="missed">13.6%</strong></span>
+              <span><span class="iddm-swatch iddm-swatch--admitted" aria-hidden="true"></span>Admitted (B labelled A) <strong data-iddm-out="admitted">13.6%</strong></span>
+              <span>Total <strong data-iddm-out="total">27.1%</strong></span>
+              <span><span class="iddm-swatch iddm-swatch--overlap" aria-hidden="true"></span>Overlap <var>&eta;</var> <strong data-iddm-out="eta">27.1%</strong></span>
+            </output>
+            <p class="iddm-verdict" data-iddm-out="verdict" aria-live="polite">This boundary reaches the minimum. No boundary does better than the overlap.</p>
+            <figcaption>
+              Class A is a normal distribution centred at 0 and class B the same shape centred at the separation, both with unit spread. The bounded shape is triangular with half-width 2, so its classes stop sharing mass once the separation reaches 4. Total error is the sum of the two error rates; it never falls below the overlap.
+            </figcaption>
+          </figure>
+
+          <p class="essay-body">Four things to try:</p>
+          <ol class="essay-body iddm-steps">
+            <li><strong>Move the boundary.</strong> The two error areas trade against each other, and their sum never drops below the overlap, as Theorem 1 states.</li>
+            <li><strong>Find the minimum.</strong> The total is smallest where the two curves cross. There, every point is given to the class with the larger density, and the error is exactly the grey area.</li>
+            <li><strong>Set the separation to 0.</strong> The classes are identical, the overlap is 100%, and every boundary has a total error of exactly 100%. The boundary can choose which class to fail but cannot do better than chance.</li>
+            <li><strong>Switch to the bounded shape and separate past 4.</strong> The overlap is zero and a perfect boundary exists, even when the classes nearly touch. Normal distributions never reach this point: their tails overlap at every finite separation.</li>
+          </ol>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="numbers">The overlap in numbers</h2>
+          <p class="essay-body">
+            For two normal classes with unit spread whose centres are <var>d</var> apart, the overlap is <var>&eta;</var>&nbsp;=&nbsp;2&Phi;(&minus;<var>d</var>/2), where &Phi; is the standard normal distribution function. The separation <var>d</var> is the <var>d&prime;</var> of the article&rsquo;s ROC panel.
+          </p>
+          <div class="iddm-table-wrap">
+            <table class="iddm-table">
+              <caption>Minimum total error for two unit-spread normal classes</caption>
+              <thead>
+                <tr><th scope="col">Separation <var>d</var></th><th scope="col">Overlap <var>&eta;</var> (minimum total error)</th><th scope="col">Each error at the optimum</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>1.000</td><td>0.500</td></tr>
+                <tr><th scope="row">1.0</th><td>0.617</td><td>0.309</td></tr>
+                <tr><th scope="row">2.2</th><td>0.271</td><td>0.136</td></tr>
+                <tr><th scope="row">3.6</th><td>0.072</td><td>0.036</td></tr>
+                <tr><th scope="row">5.0</th><td>0.012</td><td>0.006</td></tr>
+                <tr><th scope="row">10.0</th><td>5.7 &times; 10<sup>&minus;7</sup></td><td>2.9 &times; 10<sup>&minus;7</sup></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="essay-body">
+            At <var>d</var>&nbsp;=&nbsp;2.2 the minimum is 0.271: the two errors of 13.6% each at the midpoint of the article&rsquo;s slider, which round separately to 27.2% in total. For two normal classes with equal spread, that midpoint is also the optimal boundary. The overlap shrinks quickly as the classes separate but stays positive at every finite separation.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="route">Route through the module</h2>
+          <ul class="essay-body iddm-steps">
+            <li><a href="./setup/">02 Setup</a> defines the objects: the space of observations, the two classes as probability measures on it, a boundary as a set, and the overlap. A four-point example runs through every definition.</li>
+            <li><a href="./derivation/">03 Derivation</a> proves that every boundary&rsquo;s total error is at least <var>&eta;</var>, that the bound is attained, that it is positive exactly when the classes share mass, and that a generator judged by a boundary inherits the same bound.</li>
+            <li><a href="./limits/">04 Limits</a> states what the theorems do not say: about variation, closeness, separation to infinity, learned boundaries, better features, generator metrics, and concepts.</li>
+          </ul>
+        </section>
+
+      </article>
+
+      <nav class="module-footer-nav module-footer-nav--section" aria-label="Section navigation">
+        <a class="footer-nav-link" href="../" aria-label="Back to Catalogue">
+          <span class="footer-nav-label-full">&larr; Catalogue</span>
+          <span class="footer-nav-label-short">&larr; Catalogue</span>
+        </a>
+        <a class="footer-nav-link" href="./setup/" aria-label="Next: Setup">
+          <span class="footer-nav-label-full">Next: Setup &rarr;</span>
+          <span class="footer-nav-label-short">Next &rarr;</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <script src="overlap-model.js"></script>
+  <script src="overlap-figures.js"></script>
+  <script src="../../js/module-route-data.js"></script>
+  <script src="../../js/nav-controller.js"></script>
+</body>
+</html>

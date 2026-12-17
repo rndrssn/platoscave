@@ -11,6 +11,9 @@ const SUBPAGE_PATHS = [
   'modules/garbage-can/explorer/index.html',
   'modules/garbage-can/assess/index.html',
   'modules/learning-feedback/feedback-debt/index.html',
+  'modules/identity-and-difference/setup/index.html',
+  'modules/identity-and-difference/derivation/index.html',
+  'modules/identity-and-difference/limits/index.html',
 ];
 
 function assert(condition, message) {

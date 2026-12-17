@@ -1,0 +1,307 @@
+<!-- Identity and Difference section 02: Setup — measurable space, classes as measures, boundaries, densities, overlap, singularity. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The definitions behind the Identity and Difference proof: measurable spaces, classes as probability measures, boundaries as sets, densities with respect to a common measure, overlap, total variation and mutual singularity." />
+  <title>Setup · Identity and Difference · To the Bedrock</title>
+  <script src="../../../theme.config.js"></script>
+  <script src="../../../js/theme-bootstrap.js"></script>
+  <link rel="preload" href="../../../assets/fonts/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../../assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../css/fonts.css" />
+  <link rel="stylesheet" href="../../../css/tokens.css" />
+  <link rel="stylesheet" href="../../../css/base.css" />
+  <link rel="stylesheet" href="../../../css/layout.css" />
+  <link rel="stylesheet" href="../../../css/components.css" />
+  <link rel="stylesheet" href="../../../css/utilities.css" />
+  <link rel="stylesheet" href="../../../css/themes.css" />
+  <link rel="stylesheet" href="../../../css/gc-viz.css" />
+  <link rel="stylesheet" href="../../../css/pages.css" />
+  <link rel="stylesheet" href="../../../css/pages/identity-difference-module.css" />
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css" />
+  <link rel="icon" type="image/png" href="../../../assets/images/doodles/skate_c.png" />
+  <link rel="apple-touch-icon" href="../../../assets/images/doodles/skate_c.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="nav-title" href="../../../">To the Bedrock</a>
+    <nav class="main-nav">
+    <div class="nav-links" id="primary-nav">
+      <a class="nav-link" href="../../../">Home</a>
+      <a class="nav-link" href="../../../notes/">Notes</a>
+      <a class="nav-link nav-link--catalogue nav-link--active" href="../../../modules/" aria-current="page">Catalogue</a>
+    </div>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu" aria-controls="primary-nav" aria-expanded="false">&#x22EF;</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main--narrow">
+    <div class="module-page iddm-page">
+      <a class="module-back-link" href="../../" aria-label="Back to Catalogue"></a>
+      <a class="module-header-number module-context-number module-context-link" href="../">Identity and Difference</a>
+
+      <nav class="module-sub-nav" aria-label="Module sections">
+        <a class="module-sub-nav-link" href="../"><span class="module-sub-nav-number">01</span> Overview</a>
+        <span class="module-sub-nav-dot">&middot;</span>
+        <a class="module-sub-nav-link module-sub-nav-link--active" href="./" aria-current="page"><span class="module-sub-nav-number">02</span> Setup</a>
+        <span class="module-sub-nav-dot">&middot;</span>
+        <a class="module-sub-nav-link" href="../derivation/"><span class="module-sub-nav-number">03</span> Derivation</a>
+        <span class="module-sub-nav-dot">&middot;</span>
+        <a class="module-sub-nav-link" href="../limits/"><span class="module-sub-nav-number">04</span> Limits</a>
+      </nav>
+
+      <header class="module-header">
+        <h1 class="module-header-title">Setup</h1>
+        <p class="module-header-body">
+          This section turns &ldquo;a class whose members vary and whose neighbours resemble it&rdquo; into definitions. Each definition is stated in words, then formally, then applied to one small example that runs through the whole module.
+        </p>
+      </header>
+
+      <article class="module-essay">
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="example">The running example</h2>
+          <p class="essay-body">
+            Suppose every observation is one of four kinds, <var>a</var>, <var>b</var>, <var>c</var> or <var>d</var>. Members of class A are mostly of kind <var>a</var>, sometimes <var>b</var> or <var>c</var>, never <var>d</var>. Members of class B are the mirror image. The table gives the probabilities.
+          </p>
+          <div class="iddm-table-wrap">
+            <table class="iddm-table">
+              <caption>Four-point example: how often each class produces each kind</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col"><var>a</var></th><th scope="col"><var>b</var></th><th scope="col"><var>c</var></th><th scope="col"><var>d</var></th><th scope="col">Sum</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Class A, <var>P</var><sub>0</sub></th><td>0.5</td><td>0.3</td><td>0.2</td><td>0</td><td>1</td></tr>
+                <tr><th scope="row">Class B, <var>P</var><sub>1</sub></th><td>0</td><td>0.2</td><td>0.3</td><td>0.5</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="essay-body">
+            Both classes vary: each produces three different kinds. They also resemble each other: both produce <var>b</var> and <var>c</var>. The unavoidable errors in this example all come from these two shared kinds.
+          </p>
+          <p class="essay-body">
+            The second example is the one in the <a href="../#explore">Overview figure</a>: observations are real numbers, class A is normal with mean 0, class B is normal with mean <var>d</var>, both with unit spread.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="space">Observations live in a measurable space</h2>
+          <p class="essay-body">
+            First we need the set of everything that could be observed, and a rule for which subsets of it we may assign probabilities to. For finite sets every subset will do. For the real line, or for spaces of images, assigning a probability to every conceivable subset leads to contradictions, so we restrict ourselves to a well-behaved collection.
+          </p>
+          <div class="iddm-statement iddm-statement--definition">
+            <span class="iddm-statement-label">Definition 1 · Measurable space</span>
+            <p class="essay-body">
+              A <em>measurable space</em> (<var>X</var>,&nbsp;<var>&Fscr;</var>) is a set <var>X</var> with a collection <var>&Fscr;</var> of subsets of <var>X</var>, called a <em>&sigma;-algebra</em>, that contains <var>X</var>, contains the complement of each of its members, and contains every countable union of its members. The members of <var>&Fscr;</var> are the <em>measurable sets</em>.
+            </p>
+          </div>
+          <p class="essay-body">
+            <strong>Example.</strong> In the four-point example, <var>X</var>&nbsp;=&nbsp;{<var>a</var>,&nbsp;<var>b</var>,&nbsp;<var>c</var>,&nbsp;<var>d</var>} and <var>&Fscr;</var> is all 16 subsets. On the real line, <var>X</var>&nbsp;=&nbsp;&reals; and <var>&Fscr;</var> is the Borel sets: the smallest &sigma;-algebra containing every interval. Every set met in practice, such as a half-line, a finite union of intervals, or a set where one continuous density exceeds another, is a Borel set.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="classes">Each class is a probability measure on that space</h2>
+          <p class="essay-body">
+            A class is described by how its members are spread over the possible observations. That is a probability measure.
+          </p>
+          <div class="iddm-statement iddm-statement--definition">
+            <span class="iddm-statement-label">Definition 2 · Classes</span>
+            <p class="essay-body">
+              A <em>probability measure</em> on (<var>X</var>,&nbsp;<var>&Fscr;</var>) is a function <var>P</var>&nbsp;:&nbsp;<var>&Fscr;</var>&nbsp;&rarr;&nbsp;[0,&nbsp;1] with <var>P</var>(<var>X</var>)&nbsp;=&nbsp;1 that adds up over countably many disjoint sets. Class A is a probability measure <var>P</var><sub>0</sub> and class B is a probability measure <var>P</var><sub>1</sub>, <strong>both on the same measurable space</strong>. <var>P</var><sub>0</sub>(<var>S</var>) is the probability that a member of A lands in the set <var>S</var>.
+            </p>
+          </div>
+          <p class="essay-body">
+            <var>P</var><sub>0</sub> and <var>P</var><sub>1</sub> are not spaces. They are two different ways of spreading one unit of probability over the same space. Because they share the space, a single set <var>S</var> can be asked about under both, giving <var>P</var><sub>0</sub>(<var>S</var>) and <var>P</var><sub>1</sub>(<var>S</var>).
+          </p>
+          <p class="essay-body">
+            <strong>Example.</strong> <var>P</var><sub>0</sub>({<var>b</var>,&nbsp;<var>c</var>})&nbsp;=&nbsp;0.5 and <var>P</var><sub>1</sub>({<var>b</var>,&nbsp;<var>c</var>})&nbsp;=&nbsp;0.5. Half of each class falls on the two shared kinds.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="boundary">A boundary is a measurable set</h2>
+          <p class="essay-body">
+            A boundary decides, for each possible observation, which class to name. It is enough to record the set of observations it calls A.
+          </p>
+          <div class="iddm-statement iddm-statement--definition">
+            <span class="iddm-statement-label">Definition 3 · Boundary and its errors</span>
+            <p class="essay-body">
+              A <em>boundary</em> is a measurable set <var>R</var>&nbsp;&isin;&nbsp;<var>&Fscr;</var>. Observations in <var>R</var> are labelled A, observations in its complement <var>R</var><sup>c</sup> are labelled B. Its two error rates are
+            </p>
+            <figure id="eq-1" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\underbrace{P_0(R^{c})}_{\text{missed: A labelled B}} \qquad\text{and}\qquad \underbrace{P_1(R)}_{\text{admitted: B labelled A}}">
+              <span class="eq-number">(1)</span>
+            </figure>
+          </div>
+          <p class="essay-body">
+            In the language of hypothesis testing, with class A as the null hypothesis, the missed rate is the type I error rate <var>&alpha;</var> and the admitted rate is the type II error rate <var>&beta;</var>. A classifier&rsquo;s decision rule for two classes, and a test&rsquo;s acceptance region, are both boundaries in this sense. The only requirement is that <var>R</var> be measurable, so that its error rates exist.
+          </p>
+          <p class="essay-body">
+            <strong>Example.</strong> The boundary <var>R</var>&nbsp;=&nbsp;{<var>a</var>,&nbsp;<var>b</var>} misses A&rsquo;s <var>c</var>-members, <var>P</var><sub>0</sub>({<var>c</var>,&nbsp;<var>d</var>})&nbsp;=&nbsp;0.2, and admits B&rsquo;s <var>b</var>-members, <var>P</var><sub>1</sub>({<var>a</var>,&nbsp;<var>b</var>})&nbsp;=&nbsp;0.2. Total error 0.4. On the line, <var>R</var>&nbsp;=&nbsp;(&minus;&infin;,&nbsp;<var>t</var>] is the boundary in the Overview figure.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="densities">Comparing two measures point by point</h2>
+          <p class="essay-body">
+            To compare the classes at each observation we want densities, functions that say how much of each class sits at each point. On the line, normal distributions have familiar densities. But the proof should also cover finite sets, images, and mixtures of discrete and continuous parts, without assuming any of them. Instead, both classes are measured against a reference built from the classes themselves.
+          </p>
+          <div class="iddm-statement iddm-statement--definition">
+            <span class="iddm-statement-label">Definition 4 · Reference measure and densities</span>
+            <p class="essay-body">Let</p>
+            <figure id="eq-2" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\mu = P_0 + P_1">
+              <span class="eq-number">(2)</span>
+            </figure>
+            <p class="essay-body">
+              Whenever <var>&mu;</var>(<var>S</var>)&nbsp;=&nbsp;0, both <var>P</var><sub>0</sub>(<var>S</var>) and <var>P</var><sub>1</sub>(<var>S</var>) are 0: each class is <em>absolutely continuous</em> with respect to <var>&mu;</var>. The Radon&ndash;Nikodym theorem then gives measurable functions <var>p</var><sub>0</sub>, <var>p</var><sub>1</sub>&nbsp;&ge;&nbsp;0, the <em>densities</em> of the classes with respect to <var>&mu;</var>, such that for every measurable <var>S</var>
+            </p>
+            <figure id="eq-3" class="queue-machine-equation queue-machine-equation--numbered" data-formula="P_0(S) = \int_S p_0 \, d\mu, \qquad P_1(S) = \int_S p_1 \, d\mu">
+              <span class="eq-number">(3)</span>
+            </figure>
+          </div>
+          <p class="essay-body">
+            Because <var>&mu;</var> is the sum of the two classes, the densities share it out: <var>p</var><sub>0</sub>&nbsp;+&nbsp;<var>p</var><sub>1</sub>&nbsp;=&nbsp;1 almost everywhere. At each point, <var>p</var><sub>0</sub> is the fraction of the combined mass that belongs to A.
+          </p>
+          <p class="essay-body">
+            <strong>Example.</strong> In the four-point example, <var>&mu;</var> puts 0.5 on every kind, and an integral against <var>&mu;</var> is a weighted sum. Dividing each class&rsquo;s probability by 0.5 gives the densities:
+          </p>
+          <div class="iddm-table-wrap">
+            <table class="iddm-table">
+              <caption>Densities with respect to the reference measure</caption>
+              <thead>
+                <tr><th scope="col"></th><th scope="col"><var>a</var></th><th scope="col"><var>b</var></th><th scope="col"><var>c</var></th><th scope="col"><var>d</var></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><var>&mu;</var></th><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+                <tr><th scope="row"><var>p</var><sub>0</sub></th><td>1</td><td>0.6</td><td>0.4</td><td>0</td></tr>
+                <tr><th scope="row"><var>p</var><sub>1</sub></th><td>0</td><td>0.4</td><td>0.6</td><td>1</td></tr>
+                <tr><th scope="row">min(<var>p</var><sub>0</sub>,&nbsp;<var>p</var><sub>1</sub>)</th><td>0</td><td>0.4</td><td>0.4</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="essay-body">
+            On the line, if the classes have ordinary densities <var>f</var><sub>0</sub> and <var>f</var><sub>1</sub>, then <var>p</var><sub>0</sub>&nbsp;=&nbsp;<var>f</var><sub>0</sub>&thinsp;/&thinsp;(<var>f</var><sub>0</sub>&nbsp;+&nbsp;<var>f</var><sub>1</sub>). Nothing in the proof depends on which reference measure is used: any measure that dominates both classes gives the same overlap.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="overlap">Overlap: the formal meaning of &ldquo;resemble&rdquo;</h2>
+          <p class="essay-body">
+            At each point, the mass that both classes have in common is the smaller of their two densities. Adding it up over the space gives the overlap.
+          </p>
+          <div class="iddm-statement iddm-statement--definition">
+            <span class="iddm-statement-label">Definition 5 · Overlap</span>
+            <figure id="eq-4" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\eta = \int_X \min(p_0, p_1) \, d\mu">
+              <span class="eq-number">(4)</span>
+            </figure>
+            <p class="essay-body">
+              The overlap lies between 0 and 1. It is 1 when the classes are identical and 0 when they share no mass.
+            </p>
+          </div>
+          <p class="essay-body">
+            <strong>Example.</strong> From the last row of the table, <var>&eta;</var>&nbsp;=&nbsp;0.5&nbsp;&times;&nbsp;(0&nbsp;+&nbsp;0.4&nbsp;+&nbsp;0.4&nbsp;+&nbsp;0)&nbsp;=&nbsp;0.4. Equivalently, take the smaller probability at each kind: 0&nbsp;+&nbsp;0.2&nbsp;+&nbsp;0.2&nbsp;+&nbsp;0. For the two normal classes, the curves cross at <var>d</var>/2 and <var>&eta;</var>&nbsp;=&nbsp;2&Phi;(&minus;<var>d</var>/2), the grey area in the <a href="../#explore">Overview figure</a>.
+          </p>
+          <p class="essay-body">
+            This is what &ldquo;neighbours resemble it&rdquo; has to mean for the theorem: the classes put probability on the same observations. Being near each other in some distance is a different property, and <a href="../limits/#closeness">Limits</a> shows it is not enough.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="total-variation">Total variation: how far apart two classes are</h2>
+          <p class="essay-body">
+            The overlap measures how much the classes share. The total variation distance measures the opposite: the largest disagreement between them about any single event.
+          </p>
+          <div class="iddm-statement iddm-statement--definition">
+            <span class="iddm-statement-label">Definition 6 · Total variation distance</span>
+            <figure id="eq-5" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\operatorname{TV}(P_0, P_1) = \sup_{S \in \mathcal{F}} \bigl| P_0(S) - P_1(S) \bigr|">
+              <span class="eq-number">(5)</span>
+            </figure>
+          </div>
+          <p class="essay-body">
+            <strong>Example.</strong> The event {<var>a</var>,&nbsp;<var>b</var>} has probability 0.8 under A and 0.2 under B, a disagreement of 0.6, and no event does better, so TV&nbsp;=&nbsp;0.6&nbsp;=&nbsp;1&nbsp;&minus;&nbsp;<var>&eta;</var>. That this always holds is Lemma 1 in the <a href="../derivation/#lemma-1">Derivation</a>. The same definition also measures how far a generator&rsquo;s output is from a real class.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="singular">Mutual singularity: classes that share nothing</h2>
+          <div class="iddm-statement iddm-statement--definition">
+            <span class="iddm-statement-label">Definition 7 · Mutual singularity</span>
+            <p class="essay-body">
+              <var>P</var><sub>0</sub> and <var>P</var><sub>1</sub> are <em>mutually singular</em>, written <var>P</var><sub>0</sub>&nbsp;&perp;&nbsp;<var>P</var><sub>1</sub>, if some measurable set <var>S</var> has <var>P</var><sub>0</sub>(<var>S</var>)&nbsp;=&nbsp;1 and <var>P</var><sub>1</sub>(<var>S</var>)&nbsp;=&nbsp;0. Each class lives entirely where the other never goes.
+            </p>
+          </div>
+          <p class="essay-body">
+            The four-point classes are not mutually singular: any set carrying all of A contains <var>b</var> and <var>c</var>, which B also produces. The bounded classes in the Overview figure become mutually singular once their separation reaches 4.
+          </p>
+          <p class="essay-body">
+            A finer statement is the Lebesgue decomposition: <var>P</var><sub>1</sub> splits uniquely into a part absolutely continuous with respect to <var>P</var><sub>0</sub>, mass on observations that A also produces, and a part singular to <var>P</var><sub>0</sub>, mass where A never goes. Only the first part can be confused with A. The <a href="../derivation/#positivity">Derivation</a> shows that <var>&eta;</var>&nbsp;&gt;&nbsp;0 exactly when the classes are not mutually singular.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="joint">The joint view: one experiment, two stages</h2>
+          <p class="essay-body">
+            The two classes can be tied into one random experiment. First draw a label <var>Y</var>, equal to 0 (class A) with probability <var>&pi;</var><sub>0</sub> and 1 (class B) with probability <var>&pi;</var><sub>1</sub>&nbsp;=&nbsp;1&nbsp;&minus;&nbsp;<var>&pi;</var><sub>0</sub>. Then draw the observation from the chosen class. <var>P</var><sub>0</sub> and <var>P</var><sub>1</sub> become the class-conditional distributions:
+          </p>
+          <figure id="eq-6" class="queue-machine-equation queue-machine-equation--numbered" data-formula="P_y(S) = \Pr\bigl(X \in S \mid Y = y\bigr), \qquad y \in \{0, 1\}">
+            <span class="eq-number">(6)</span>
+          </figure>
+          <p class="essay-body">
+            A boundary is now a guess of <var>Y</var> from <var>X</var>. Its probability of guessing wrong is the prior-weighted error
+          </p>
+          <figure id="eq-7" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\Pr(\text{wrong}) = \pi_0 \, P_0(R^{c}) + \pi_1 \, P_1(R)">
+            <span class="eq-number">(7)</span>
+          </figure>
+          <p class="essay-body">
+            and the smallest value of <a href="#eq-7" class="eq-ref">(7)</a> over all boundaries is the <em>Bayes error</em>. With equal priors, <a href="#eq-7" class="eq-ref">(7)</a> is half the total error of <a href="#eq-1" class="eq-ref">(1)</a>.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="glossary">Summary of terms</h2>
+          <div class="iddm-table-wrap">
+            <table class="iddm-table">
+              <caption>Terms, their meaning, and their value in the four-point example</caption>
+              <thead>
+                <tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">In the article&rsquo;s terms</th><th scope="col">Four-point value</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">(<var>X</var>, <var>&Fscr;</var>)</th><td>Measurable space</td><td>Everything that could be observed</td><td>{<var>a</var>, <var>b</var>, <var>c</var>, <var>d</var>}, all subsets</td></tr>
+                <tr><th scope="row"><var>P</var><sub>0</sub>, <var>P</var><sub>1</sub></th><td>Class measures</td><td>Identity of each class, with its variation</td><td>Rows of the first table</td></tr>
+                <tr><th scope="row"><var>R</var></th><td>Boundary</td><td>Test region, decision rule</td><td>For example {<var>a</var>, <var>b</var>}</td></tr>
+                <tr><th scope="row"><var>P</var><sub>0</sub>(<var>R</var><sup>c</sup>)</th><td>Missed rate</td><td>Genuine members rejected (&alpha; with A as the null); difference eliminated</td><td>0.2 for {<var>a</var>, <var>b</var>}</td></tr>
+                <tr><th scope="row"><var>P</var><sub>1</sub>(<var>R</var>)</th><td>Admitted rate</td><td>Look-alikes accepted (&beta; with A as the null); identity dissolved</td><td>0.2 for {<var>a</var>, <var>b</var>}</td></tr>
+                <tr><th scope="row"><var>&eta;</var></th><td>Overlap</td><td>How much the neighbours resemble the class</td><td>0.4</td></tr>
+                <tr><th scope="row">TV</th><td>Total variation</td><td>How distinguishable the classes are</td><td>0.6</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </article>
+
+      <nav class="module-footer-nav module-footer-nav--section" aria-label="Section navigation">
+        <a class="footer-nav-link" href="../" aria-label="Previous: Overview">
+          <span class="footer-nav-label-full">&larr; Previous: Overview</span>
+          <span class="footer-nav-label-short">&larr; Previous</span>
+        </a>
+        <a class="footer-nav-link" href="../derivation/" aria-label="Next: Derivation">
+          <span class="footer-nav-label-full">Next: Derivation &rarr;</span>
+          <span class="footer-nav-label-short">Next &rarr;</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <script src="../../../js/module-route-data.js"></script>
+  <script src="../../../js/nav-controller.js"></script>
+  <script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script src="../../../js/katex-render.js"></script>
+</body>
+</html>

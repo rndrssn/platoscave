@@ -1,0 +1,251 @@
+/* Identity and Difference module: overlap figure, four-point boundary picker, and definition/theorem/proof blocks. */
+.iddm-page [id] {
+  scroll-margin-top: 5.25rem;
+}
+
+.iddm-page var {
+  font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', math, var(--serif);
+}
+
+/* ── Definition, theorem and proof blocks ───────────────────── */
+.iddm-statement {
+  margin: 1.75rem 0;
+  padding: 0.9rem 1rem;
+  border-left: 0.3rem solid var(--ink-faint);
+  background: color-mix(in srgb, var(--paper) 90%, var(--ink) 10%);
+}
+
+.iddm-statement--theorem {
+  border-left-color: var(--rust);
+}
+
+.iddm-statement--definition {
+  border-left-color: var(--slate-light);
+}
+
+.iddm-statement-label {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.iddm-statement .essay-body {
+  margin: 0.35rem 0 0;
+}
+
+.iddm-statement .queue-machine-equation {
+  margin: 1rem 0 0.5rem;
+}
+
+.iddm-proof-label {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.iddm-qed {
+  float: right;
+  color: var(--ink-faint);
+}
+
+.iddm-steps {
+  margin: 1rem 0 1.5rem;
+  padding-left: 1.4rem;
+}
+
+.iddm-steps li {
+  margin-bottom: 0.6rem;
+}
+
+/* ── Interactive figures ────────────────────────────────────── */
+.iddm-figure {
+  margin: 2.25rem 0 2.75rem;
+  padding: 1.25rem 0 1rem;
+  border-block: 1px solid var(--ink-ghost);
+}
+
+.iddm-controls {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 40rem;
+  margin: 0 auto 1.25rem;
+}
+
+.iddm-controls[hidden] { display: none; }
+
+.iddm-control-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.3rem;
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.iddm-control-value {
+  color: var(--ink-mid);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.iddm-range {
+  display: block;
+  width: 100%;
+  accent-color: var(--rust);
+}
+
+.iddm-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.iddm-button {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--ink-ghost);
+  border-radius: 0.2rem;
+  background: transparent;
+  color: var(--ink-mid);
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.iddm-button:hover {
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
+
+.iddm-button:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+
+.iddm-button[aria-pressed="true"] {
+  border-color: var(--rust);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 85%, var(--rust) 15%);
+}
+
+.iddm-svg {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.iddm-svg text {
+  font-family: var(--mono);
+  fill: var(--ink-mid);
+}
+
+.iddm-label { font-size: 13px; fill: var(--ink); }
+.iddm-anchor-mid { text-anchor: middle; }
+
+.iddm-axis { stroke: var(--ink-mid); stroke-width: 1.25; }
+.iddm-threshold { stroke: var(--ink); stroke-width: 2; }
+.iddm-curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+.iddm-curve--b { stroke: var(--ink-mid); stroke-dasharray: 6 4; }
+
+.iddm-area { stroke: none; }
+.iddm-area--overlap { fill: var(--ink-faint); fill-opacity: 0.28; }
+.iddm-area--missed { fill: var(--slate-light); fill-opacity: 0.4; }
+.iddm-area--admitted { fill: var(--rust); fill-opacity: 0.32; }
+
+.iddm-readout,
+.iddm-verdict,
+.iddm-figure figcaption {
+  max-width: 40rem;
+  margin: 0.6rem auto 0;
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  line-height: 1.55;
+  color: var(--ink-mid);
+}
+
+.iddm-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.iddm-readout strong,
+.iddm-verdict strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.iddm-swatch {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  vertical-align: -0.05em;
+}
+
+.iddm-swatch--overlap { background: color-mix(in srgb, var(--paper) 60%, var(--ink-faint) 40%); }
+.iddm-swatch--missed { background: var(--slate-light); }
+.iddm-swatch--admitted { background: var(--rust); }
+
+/* ── Tables (four-point example, glossary) ──────────────────── */
+.iddm-table-wrap {
+  margin: 1.5rem 0 2rem;
+  overflow-x: auto;
+}
+
+.iddm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: var(--fs-label-section);
+  line-height: 1.45;
+  color: var(--ink-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.iddm-table caption {
+  margin-bottom: 0.5rem;
+  text-align: left;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.iddm-table th,
+.iddm-table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--ink-ghost);
+  text-align: left;
+  vertical-align: top;
+}
+
+.iddm-table thead th { color: var(--ink); }
+.iddm-table tbody th { color: var(--ink); font-weight: 600; }
+
+.iddm-table td.iddm-cell--missed { background: color-mix(in srgb, var(--paper) 70%, var(--slate-light) 30%); color: var(--ink); }
+.iddm-table td.iddm-cell--admitted { background: color-mix(in srgb, var(--paper) 78%, var(--rust) 22%); color: var(--ink); }
+
+/* Point names are lowercase symbols; uppercase would read as the class names A and B. */
+.iddm-table caption [data-iddm-out="region"] { text-transform: none; }
+
+.iddm-page .queue-machine-equation .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (max-width: 760px) {
+  .iddm-page .queue-machine-equation .katex-display {
+    font-size: calc(var(--fs-body) * 0.8);
+  }
+}

@@ -27,6 +27,7 @@ const tests = [
   'test-flow-queuing-model.js',
   'test-flow-queuing-explore-contract.js',
   'test-flow-queuing-concept-graph-contract.js',
+  'test-identity-difference-module-contract.js',
   'test-bell-inequality-contract.js',
   'test-products-over-projects-assessment.js',
   'test-product-management-history-contract.js',

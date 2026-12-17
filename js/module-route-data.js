@@ -81,6 +81,14 @@
       status: '',
       descriptor: 'How ambiguous product documentation becomes precise enough to test and build.',
       sections: 'Ambiguous Documents / Document Map'
+    },
+    {
+      title: 'Identity and Difference',
+      slug: 'identity-and-difference',
+      path: 'identity-and-difference/',
+      status: '',
+      descriptor: 'Why no boundary between overlapping classes escapes both errors, proved step by step.',
+      sections: 'Overview / Setup / Derivation / Limits'
     }
   ];
 

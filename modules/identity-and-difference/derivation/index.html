@@ -1,10 +1,10 @@
-<!-- Identity and Difference section 03: Derivation — every boundary errs (Theorem 1), overlap and total variation, positivity, and the generator bound (Theorem 2). -->
+<!-- Identity and Difference, section 03. Optimal binary decisions and a bound for a generator subject to inspection. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Step-by-step proof that every boundary between overlapping classes has total error at least their overlap, that the bound is attained and positive exactly when the classes share mass, and that a generator judged by a boundary inherits it." />
+  <meta name="description" content="Derive the minimum sum of conditional error rates, its relation to total variation, and a separate inequality for a generator evaluated by a fixed rule." />
   <title>Derivation · Identity and Difference · To the Bedrock</title>
   <script src="../../../theme.config.js"></script>
   <script src="../../../js/theme-bootstrap.js"></script>
@@ -57,75 +57,71 @@
       <header class="module-header">
         <h1 class="module-header-title">Derivation</h1>
         <p class="module-header-body">
-          This section proves two theorems. The first says every boundary between two classes has total error at least their overlap, and that some boundary reaches it. The second says a generator whose output is judged by a boundary inherits the same bound. Between them, a lemma links the overlap to total variation, and a proposition shows the bound is positive exactly when the classes share mass.
+          Consider a deterministic rule for the <a href="../setup/#example">gauge</a>. It must give every pin marked <var>b</var> the same label. Calling it A contributes 0.2 to the sum of error rates. Calling it B contributes 0.3. We can make that comparison separately in every column.
         </p>
         <p class="module-header-body">
-          The notation is from <a href="../setup/">Setup</a>. Equation numbers continue from there: (1) to (7) are on that page. Each result is checked against the four-point example (<var>&eta;</var>&nbsp;=&nbsp;0.4) and the normal example (<var>&eta;</var>&nbsp;&asymp;&nbsp;0.271 at <var>d</var>&nbsp;=&nbsp;2.2).
+          For a continuous reading, the same argument compares densities. Throughout, <var>R</var> is the region labelled A, and <var>p</var><sub>0</sub> and <var>p</var><sub>1</sub> are densities of the two reading distributions relative to <a href="../setup/#densities">the same measure</a> <var>μ</var>.
         </p>
       </header>
 
       <article class="module-essay">
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="theorem-1">Theorem 1: every boundary errs</h2>
+          <h2 class="essay-heading" id="theorem-1">The minimum sum of error rates</h2>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Theorem 1</span>
-            <p class="essay-body">For every boundary <var>R</var>&nbsp;&isin;&nbsp;<var>&Fscr;</var>,</p>
+            <p class="essay-body">For every measurable decision region <var>R</var>, the two conditional rates in <a href="../setup/#eq-1" class="eq-ref">(1)</a> satisfy</p>
             <figure id="eq-8" class="queue-machine-equation queue-machine-equation--numbered" data-formula="P_0(R^{c}) + P_1(R) \;\ge\; \eta">
               <span class="eq-number">(8)</span>
             </figure>
             <p class="essay-body">
-              Equality holds for the boundary that gives each point to the class with the larger density,
+              The minimum is the overlap <var>η</var> defined in <a href="../setup/#eq-4" class="eq-ref">(4)</a>. One region attaining it is
             </p>
             <figure id="eq-9" class="queue-machine-equation queue-machine-equation--numbered" data-formula="R^{*} = \{\, x \in X : p_0(x) \ge p_1(x) \,\}">
               <span class="eq-number">(9)</span>
             </figure>
             <p class="essay-body">
-              and, more generally, exactly when <var>R</var> labels A wherever <var>p</var><sub>0</sub>&nbsp;&gt;&nbsp;<var>p</var><sub>1</sub> and B wherever <var>p</var><sub>1</sub>&nbsp;&gt;&nbsp;<var>p</var><sub>0</sub>, apart from a set of <var>&mu;</var>-measure zero.
+              All minimisers agree with this rule wherever the densities differ, apart from a set of <var>μ</var>-measure zero. Ties can be assigned either way.
             </p>
           </div>
 
-          <p class="essay-body"><span class="iddm-proof-label">Proof.</span> Three steps.</p>
           <p class="essay-body">
-            <strong>Step 1: write both errors as integrals.</strong> By the density property <a href="../setup/#eq-3" class="eq-ref">(3)</a>, applied to <var>R</var><sup>c</sup> for class A and to <var>R</var> for class B,
+            <span class="iddm-proof-label">Proof.</span> On <var>R</var>, the error comes from B. On <var>R</var><sup>c</sup>, it comes from A. Using <a href="../setup/#eq-3" class="eq-ref">(3)</a> gives
           </p>
           <figure id="eq-10" class="queue-machine-equation queue-machine-equation--numbered" data-formula="P_0(R^{c}) + P_1(R) = \int_{R^{c}} p_0 \, d\mu + \int_{R} p_1 \, d\mu">
             <span class="eq-number">(10)</span>
           </figure>
           <p class="essay-body">
-            <strong>Step 2: bound each density by the smaller one.</strong> At every point, <var>p</var><sub>0</sub>&nbsp;&ge;&nbsp;min(<var>p</var><sub>0</sub>,&nbsp;<var>p</var><sub>1</sub>) and <var>p</var><sub>1</sub>&nbsp;&ge;&nbsp;min(<var>p</var><sub>0</sub>,&nbsp;<var>p</var><sub>1</sub>). Write <var>m</var>&nbsp;=&nbsp;min(<var>p</var><sub>0</sub>,&nbsp;<var>p</var><sub>1</sub>) for the smaller density. Integrals preserve pointwise inequalities, so
+            Put <var>m</var> = min(<var>p</var><sub>0</sub>, <var>p</var><sub>1</sub>). Replacing either density by <var>m</var> can only decrease its integral or leave it unchanged.
           </p>
           <figure id="eq-11" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\begin{aligned} \int_{R^{c}} p_0 \, d\mu + \int_{R} p_1 \, d\mu &amp;\ge \int_{R^{c}} m \, d\mu + \int_{R} m \, d\mu \\ &amp;= \int_X m \, d\mu \;=\; \eta \end{aligned}">
             <span class="eq-number">(11)</span>
           </figure>
           <p class="essay-body">
-            The middle equality holds because <var>R</var> and <var>R</var><sup>c</sup> split <var>X</var> into two disjoint pieces, and integrals add over disjoint pieces. The last equality is the definition of overlap <a href="../setup/#eq-4" class="eq-ref">(4)</a>. Combining with <a href="#eq-10" class="eq-ref">(10)</a> proves <a href="#eq-8" class="eq-ref">(8)</a>.
+            The two regions partition <var>X</var>. This proves the lower bound. To see exactly when equality holds, subtract <var>η</var> from <a href="#eq-10" class="eq-ref">(10)</a>.
           </p>
-          <p class="essay-body">
-            <strong>Step 3: find when nothing is lost.</strong> The gap between the two sides of <a href="#eq-11" class="eq-ref">(11)</a> is
-          </p>
-          <figure id="eq-12" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\int_{R^{c}} (p_0 - m)\, d\mu \;+\; \int_{R} (p_1 - m)\, d\mu">
+          <figure id="eq-12" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\alpha(R)+\beta(R)-\eta = \int_{R^{c}} (p_0 - m)\, d\mu \;+\; \int_{R} (p_1 - m)\, d\mu">
             <span class="eq-number">(12)</span>
           </figure>
           <p class="essay-body">
-            Both integrands are non-negative, and an integral of a non-negative function is zero exactly when the function is zero almost everywhere. The first integrand is zero where <var>p</var><sub>0</sub>&nbsp;&le;&nbsp;<var>p</var><sub>1</sub>, the second where <var>p</var><sub>1</sub>&nbsp;&le;&nbsp;<var>p</var><sub>0</sub>. So the gap vanishes exactly when <var>R</var><sup>c</sup> contains, up to a null set, no point with <var>p</var><sub>0</sub>&nbsp;&gt;&nbsp;<var>p</var><sub>1</sub>, and <var>R</var> no point with <var>p</var><sub>1</sub>&nbsp;&gt;&nbsp;<var>p</var><sub>0</sub>. <var>R</var><sup>*</sup> in <a href="#eq-9" class="eq-ref">(9)</a> satisfies this, and it is measurable because <var>p</var><sub>0</sub> and <var>p</var><sub>1</sub> are. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
+            Both terms in <a href="#eq-12" class="eq-ref">(12)</a> are non-negative. They vanish together exactly when <var>p</var><sub>0</sub> = <var>m</var> almost everywhere on <var>R</var><sup>c</sup> and <var>p</var><sub>1</sub> = <var>m</var> almost everywhere on <var>R</var>. The region in <a href="#eq-9" class="eq-ref">(9)</a> is measurable and satisfies both conditions. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
           </p>
 
           <p class="essay-body">
-            <strong>What the proof says.</strong> A boundary decides, point by point, which class to fail. At a point where both classes have mass, failing either costs something, and the cheapest choice costs the smaller density. The overlap is the sum of those unavoidable costs. The cost at each point does not depend on what <var>R</var> does elsewhere, so no choice of <var>R</var> avoids them.
+            With equal priors, <a href="../setup/#eq-7" class="eq-ref">(7)</a> divides the sum by two. The minimum probability of a mistake is therefore <var>η</var>/2.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="try">Try every boundary</h2>
+          <h2 class="essay-heading" id="try">All sixteen decisions on four readings</h2>
           <p class="essay-body">
-            The four-point space has 16 boundaries, one for each subset. Choose which kinds to label A. The table highlights the mass each boundary gets wrong.
+            Select the readings to assign to A. Each column contributes one entry to the sum. The highlighted entries show the errors with positive probability.
           </p>
 
           <figure class="iddm-figure" data-iddm-picker>
             <div class="iddm-controls" data-iddm-controls hidden>
               <span class="iddm-control-label">Label as A</span>
-              <div class="iddm-button-row" role="group" aria-label="Kinds labelled A">
+              <div class="iddm-button-row" role="group" aria-label="Readings assigned to A">
                 <button type="button" class="iddm-button" data-iddm-point="a" aria-pressed="true">a</button>
                 <button type="button" class="iddm-button" data-iddm-point="b" aria-pressed="false">b</button>
                 <button type="button" class="iddm-button" data-iddm-point="c" aria-pressed="false">c</button>
@@ -134,34 +130,38 @@
             </div>
             <div class="iddm-table-wrap">
               <table class="iddm-table">
-                <caption>Boundary <span data-iddm-out="region">{a}</span>: highlighted cells are errors</caption>
+                <caption>Readings assigned to A <span data-iddm-out="region">{a}</span></caption>
                 <thead>
                   <tr><th scope="col"></th><th scope="col"><var>a</var></th><th scope="col"><var>b</var></th><th scope="col"><var>c</var></th><th scope="col"><var>d</var></th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Class A, <var>P</var><sub>0</sub></th><td data-iddm-cell="p0-a">0.5</td><td data-iddm-cell="p0-b" class="iddm-cell--missed">0.3</td><td data-iddm-cell="p0-c" class="iddm-cell--missed">0.2</td><td data-iddm-cell="p0-d">0</td></tr>
-                  <tr><th scope="row">Class B, <var>P</var><sub>1</sub></th><td data-iddm-cell="p1-a">0</td><td data-iddm-cell="p1-b">0.2</td><td data-iddm-cell="p1-c">0.3</td><td data-iddm-cell="p1-d">0.5</td></tr>
+                  <tr><th scope="row">Machine A, <var>P</var><sub>0</sub></th><td data-iddm-cell="p0-a">0.5</td><td data-iddm-cell="p0-b" class="iddm-cell--missed">0.3</td><td data-iddm-cell="p0-c" class="iddm-cell--missed">0.2</td><td data-iddm-cell="p0-d">0</td></tr>
+                  <tr><th scope="row">Machine B, <var>P</var><sub>1</sub></th><td data-iddm-cell="p1-a">0</td><td data-iddm-cell="p1-b">0.2</td><td data-iddm-cell="p1-c">0.3</td><td data-iddm-cell="p1-d">0.5</td></tr>
                 </tbody>
               </table>
             </div>
             <output class="iddm-readout">
-              <span><span class="iddm-swatch iddm-swatch--missed" aria-hidden="true"></span>Missed <strong data-iddm-out="missed">0.5</strong></span>
-              <span><span class="iddm-swatch iddm-swatch--admitted" aria-hidden="true"></span>Admitted <strong data-iddm-out="admitted">0.0</strong></span>
-              <span>Total <strong data-iddm-out="total">0.5</strong></span>
+              <span><span class="iddm-swatch iddm-swatch--missed" aria-hidden="true"></span>A labelled B <strong data-iddm-out="missed">0.5</strong></span>
+              <span><span class="iddm-swatch iddm-swatch--admitted" aria-hidden="true"></span>B labelled A <strong data-iddm-out="admitted">0.0</strong></span>
+              <span>Sum of rates <strong data-iddm-out="total">0.5</strong></span>
+              <span>Error probability (equal priors) <strong data-iddm-out="risk">0.25</strong></span>
             </output>
-            <p class="iddm-verdict" data-iddm-out="verdict" aria-live="polite">Total error exceeds η = 0.4 by 0.1.</p>
+            <p class="iddm-verdict" data-iddm-out="verdict" aria-live="polite">The sum exceeds the minimum of 0.4 by 0.1.</p>
             <figcaption>
-              Missed mass is class A outside the chosen kinds; admitted mass is class B inside them. The minimum, 0.4, is reached only by {a, b}, the boundary <var>R</var><sup>*</sup> that gives each kind to the class with more mass there.
+              Starting from {<var>a</var>}, add <var>b</var>. The contribution from that column falls from 0.3 to 0.2. Adding <var>c</var> would undo the gain.
             </figcaption>
           </figure>
 
           <p class="essay-body">
-            The strict boundary {<var>a</var>} admits nothing but misses 0.5. The lenient boundary {<var>a</var>,&nbsp;<var>b</var>,&nbsp;<var>c</var>} misses nothing but admits 0.5. The best compromise, {<var>a</var>,&nbsp;<var>b</var>}, still pays 0.2 on each side: the 0.2 of B sitting at <var>b</var> and the 0.2 of A sitting at <var>c</var>. Those are exactly the smaller probabilities at the two shared kinds.
+            The unique minimiser is {<var>a</var>, <var>b</var>}. Choosing only {<var>a</var>} makes the B-to-A rate zero. Choosing {<var>a</var>, <var>b</var>, <var>c</var>} makes the A-to-B rate zero. Both choices raise the sum to 0.5. Positive overlap rules out making both errors zero. Either error can be eliminated on its own.
+          </p>
+          <p class="essay-body">
+            Reverse the optimal decisions by assigning only <var>c</var> and <var>d</var> to A. Now each conditional rate is 0.8. Their sum is 1.6, a number that could never be a probability. In the equally mixed batch the chance of a mistake is 80%.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="lemma-1">Overlap is one minus total variation</h2>
+          <h2 class="essay-heading" id="lemma-1">The same minimum in terms of total variation</h2>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Lemma 1</span>
             <figure id="eq-13" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\eta \;=\; 1 - \tfrac{1}{2}\int_X \lvert p_0 - p_1 \rvert \, d\mu \;=\; 1 - \operatorname{TV}(P_0, P_1)">
@@ -169,171 +169,165 @@
             </figure>
           </div>
           <p class="essay-body">
-            <span class="iddm-proof-label">Proof.</span> <strong>First equality.</strong> For any two numbers, the smaller is their average minus half their distance:
+            <span class="iddm-proof-label">Proof.</span> For real numbers <var>u</var> and <var>v</var>,
           </p>
           <figure id="eq-14" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\min(u, v) = \tfrac{1}{2}\bigl(u + v - \lvert u - v \rvert\bigr)">
             <span class="eq-number">(14)</span>
           </figure>
           <p class="essay-body">
-            Apply <a href="#eq-14" class="eq-ref">(14)</a> with <var>u</var>&nbsp;=&nbsp;<var>p</var><sub>0</sub>, <var>v</var>&nbsp;=&nbsp;<var>p</var><sub>1</sub> and integrate. Each density integrates to 1, because each class has total probability 1, so the first two terms contribute &frac12;(1&nbsp;+&nbsp;1)&nbsp;=&nbsp;1.
+            Substitute <var>p</var><sub>0</sub> and <var>p</var><sub>1</sub> and integrate with respect to <var>μ</var>. Each density integrates to one, giving the first equality in <a href="#eq-13" class="eq-ref">(13)</a>.
           </p>
           <p class="essay-body">
-            <strong>Second equality.</strong> Let <var>D</var>&nbsp;=&nbsp;{<var>p</var><sub>0</sub>&nbsp;&gt;&nbsp;<var>p</var><sub>1</sub>}. Since <var>p</var><sub>0</sub>&nbsp;&minus;&nbsp;<var>p</var><sub>1</sub> integrates to 1&nbsp;&minus;&nbsp;1&nbsp;=&nbsp;0, its positive part, on <var>D</var>, and its negative part, on <var>D</var><sup>c</sup>, have equal size, each half of &int;&thinsp;|<var>p</var><sub>0</sub>&nbsp;&minus;&nbsp;<var>p</var><sub>1</sub>|&thinsp;d<var>&mu;</var>. For any measurable <var>S</var>,
+            For the second, let <var>D</var> = {<var>p</var><sub>0</sub> &gt; <var>p</var><sub>1</sub>}. The integral of <var>p</var><sub>0</sub> − <var>p</var><sub>1</sub> over <var>X</var> is zero. Its positive and negative parts therefore have equal integrals. For any event <var>S</var>,
           </p>
           <figure id="eq-15" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\begin{aligned} P_0(S) - P_1(S) &amp;= \int_S (p_0 - p_1)\, d\mu \\ &amp;\le \int_{S \cap D} (p_0 - p_1)\, d\mu \\ &amp;\le \int_D (p_0 - p_1)\, d\mu \\ &amp;= \tfrac{1}{2}\int_X \lvert p_0 - p_1 \rvert\, d\mu \end{aligned}">
             <span class="eq-number">(15)</span>
           </figure>
           <p class="essay-body">
-            The first inequality drops the part of <var>S</var> where the integrand is not positive; the second adds the rest of <var>D</var>, where it is positive. The same argument with the classes swapped bounds <var>P</var><sub>1</sub>(<var>S</var>)&nbsp;&minus;&nbsp;<var>P</var><sub>0</sub>(<var>S</var>). So every |<var>P</var><sub>0</sub>(<var>S</var>)&nbsp;&minus;&nbsp;<var>P</var><sub>1</sub>(<var>S</var>)| is at most &frac12;&int;&thinsp;|<var>p</var><sub>0</sub>&nbsp;&minus;&nbsp;<var>p</var><sub>1</sub>|&thinsp;d<var>&mu;</var>, and <var>S</var>&nbsp;=&nbsp;<var>D</var> attains it. That is the supremum in the definition of TV <a href="../setup/#eq-5" class="eq-ref">(5)</a>. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
+            Equality holds at <var>S</var> = <var>D</var>. Replacing <var>S</var> by its complement reverses the sign of the difference, so the same maximum holds for its absolute value. By <a href="../setup/#eq-5" class="eq-ref">(5)</a> this is the total variation distance. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
           </p>
           <p class="essay-body">
-            Combining Lemma 1 with Theorem 1 gives the result in the form usually credited to Le Cam:
+            Combining <a href="#eq-8" class="eq-ref">(8)</a> and <a href="#eq-13" class="eq-ref">(13)</a> gives the usual formula for testing two simple hypotheses.
           </p>
           <figure id="eq-16" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\min_{R \in \mathcal{F}} \bigl[ P_0(R^{c}) + P_1(R) \bigr] \;=\; 1 - \operatorname{TV}(P_0, P_1)">
             <span class="eq-number">(16)</span>
           </figure>
           <p class="essay-body">
-            The best achievable total error depends only on the total variation between the classes. Changing the boundary cannot lower it; changing the classes, or what is observed, can.
+            There is also a direct way to read <a href="#eq-16" class="eq-ref">(16)</a>. The sum of the two rates is 1 − [<var>P</var><sub>0</sub>(<var>R</var>) − <var>P</var><sub>1</sub>(<var>R</var>)]. Minimising the sum amounts to finding the event whose probability under A exceeds its probability under B by the largest amount.
           </p>
           <p class="essay-body">
-            <strong>Check.</strong> Four-point: <var>D</var>&nbsp;=&nbsp;{<var>a</var>,&nbsp;<var>b</var>}, TV&nbsp;=&nbsp;0.8&nbsp;&minus;&nbsp;0.2&nbsp;=&nbsp;0.6, and 1&nbsp;&minus;&nbsp;0.6&nbsp;=&nbsp;0.4. Normal, <var>d</var>&nbsp;=&nbsp;2.2: TV&nbsp;=&nbsp;2&Phi;(1.1)&nbsp;&minus;&nbsp;1&nbsp;&asymp;&nbsp;0.729, and 1&nbsp;&minus;&nbsp;0.729&nbsp;=&nbsp;0.271.
+            For the gauge, asking “Is the reading <var>a</var> or <var>b</var>?” gives a difference of 0.8 − 0.2 = 0.6. The minimum sum is 1 − 0.6 = 0.4.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="positivity">When is the bound positive?</h2>
+          <h2 class="essay-heading" id="positivity">When can both errors vanish?</h2>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Proposition 1</span>
             <p class="essay-body">
-              <var>&eta;</var>&nbsp;&gt;&nbsp;0 if and only if <var>P</var><sub>0</sub> and <var>P</var><sub>1</sub> are not mutually singular. Equivalently, a boundary with zero total error exists if and only if <var>P</var><sub>0</sub>&nbsp;&perp;&nbsp;<var>P</var><sub>1</sub>.
+              The overlap is zero if and only if <var>P</var><sub>0</sub> and <var>P</var><sub>1</sub> are <a href="../setup/#singular">mutually singular</a>.
             </p>
           </div>
           <p class="essay-body">
-            <span class="iddm-proof-label">Proof.</span> <strong>Singular implies no overlap.</strong> Suppose <var>P</var><sub>0</sub>(<var>S</var>)&nbsp;=&nbsp;1 and <var>P</var><sub>1</sub>(<var>S</var>)&nbsp;=&nbsp;0. Bound the minimum by <var>p</var><sub>1</sub> on <var>S</var> and by <var>p</var><sub>0</sub> off it:
+            <span class="iddm-proof-label">Proof.</span> Suppose <var>P</var><sub>0</sub>(<var>S</var>) = 1 and <var>P</var><sub>1</sub>(<var>S</var>) = 0. Bound the common density by <var>p</var><sub>1</sub> on <var>S</var> and by <var>p</var><sub>0</sub> on its complement.
           </p>
           <figure id="eq-17" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\begin{aligned} \eta &amp;= \int_S \min(p_0,p_1)\, d\mu + \int_{S^{c}} \min(p_0,p_1)\, d\mu \\ &amp;\le P_1(S) + P_0(S^{c}) = 0 \end{aligned}">
             <span class="eq-number">(17)</span>
           </figure>
           <p class="essay-body">
-            The right-hand side of <a href="#eq-17" class="eq-ref">(17)</a> is also the total error of the boundary <var>R</var>&nbsp;=&nbsp;<var>S</var>, so that boundary is perfect.
+            Since <var>η</var> is non-negative, it is zero.
           </p>
           <p class="essay-body">
-            <strong>No overlap implies singular.</strong> Suppose <var>&eta;</var>&nbsp;=&nbsp;0. A non-negative function with zero integral is zero almost everywhere, so min(<var>p</var><sub>0</sub>,&nbsp;<var>p</var><sub>1</sub>)&nbsp;=&nbsp;0 for <var>&mu;</var>-almost every point. Let <var>S</var>&nbsp;=&nbsp;{<var>p</var><sub>1</sub>&nbsp;=&nbsp;0}. Then <var>P</var><sub>1</sub>(<var>S</var>)&nbsp;=&nbsp;&int;<sub><var>S</var></sub>&thinsp;<var>p</var><sub>1</sub>&thinsp;d<var>&mu;</var>&nbsp;=&nbsp;0. Off <var>S</var>, <var>p</var><sub>1</sub>&nbsp;&gt;&nbsp;0, so the minimum can vanish only if <var>p</var><sub>0</sub>&nbsp;=&nbsp;0 there, almost everywhere. Hence <var>P</var><sub>0</sub>(<var>S</var><sup>c</sup>)&nbsp;=&nbsp;0 and <var>P</var><sub>0</sub>(<var>S</var>)&nbsp;=&nbsp;1.
-          </p>
-          <p class="essay-body">
-            The equivalent form follows from Theorem 1: the minimum total error is <var>&eta;</var>, so a zero-error boundary exists exactly when <var>&eta;</var>&nbsp;=&nbsp;0. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
-          </p>
-          <p class="essay-body">
-            Applied to the article&rsquo;s premise, &ldquo;members vary and neighbours resemble them&rdquo;: every boundary misrepresents the classes with positive probability exactly when the classes are not mutually singular.
+            Conversely, if <var>η</var> = 0, the minimiser in <a href="#eq-9" class="eq-ref">(9)</a> has two non-negative error rates summing to zero. Hence <var>P</var><sub>0</sub>(<var>R</var><sup>*</sup>) = 1 and <var>P</var><sub>1</sub>(<var>R</var><sup>*</sup>) = 0. This region witnesses mutual singularity. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
           </p>
         </section>
 
         <section class="essay-section">
           <h2 class="essay-heading" id="extensions">Randomised rules and unequal priors</h2>
           <p class="essay-body">
-            Two variations need checking: a rule that labels some points at random, and classes with unequal prior probabilities. The bound holds for both.
+            There are two distinct ways to change the decision problem. We can allow a coin toss after seeing the reading, or we can change how often each source occurs.
           </p>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Proposition 2</span>
             <p class="essay-body">
-              (a) Let a randomised rule label a point <var>x</var> as A with probability <var>&phi;</var>(<var>x</var>)&nbsp;&isin;&nbsp;[0,&nbsp;1], for a measurable <var>&phi;</var>. Its total error satisfies
+              (a) Let <var>φ</var>(<var>x</var>) be the probability of choosing A at reading <var>x</var>, with <var>φ</var> measurable and valued in [0, 1]. If the randomisation is independent of the source given the reading,
             </p>
             <figure id="eq-18" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\int_X (1 - \varphi)\, p_0 \, d\mu + \int_X \varphi \, p_1 \, d\mu \;\ge\; \eta">
               <span class="eq-number">(18)</span>
             </figure>
             <p class="essay-body">
-              (b) With priors <var>&pi;</var><sub>0</sub>, <var>&pi;</var><sub>1</sub>, the Bayes error defined after <a href="../setup/#eq-7" class="eq-ref">(7)</a> satisfies
+              (b) For source probabilities <var>π</var><sub>0</sub> and <var>π</var><sub>1</sub> and equal costs per mistake,
             </p>
             <figure id="eq-19" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\begin{aligned} &amp;\min_{R} \bigl[\pi_0 P_0(R^{c}) + \pi_1 P_1(R)\bigr] \\ &amp;\quad= \int_X \min(\pi_0 p_0, \pi_1 p_1)\, d\mu \\ &amp;\quad\ge \min(\pi_0, \pi_1)\, \eta \end{aligned}">
               <span class="eq-number">(19)</span>
             </figure>
           </div>
           <p class="essay-body">
-            <span class="iddm-proof-label">Proof.</span> (a) At each point, (1&nbsp;&minus;&nbsp;<var>&phi;</var>)<var>p</var><sub>0</sub>&nbsp;+&nbsp;<var>&phi;</var><var>p</var><sub>1</sub> is a weighted average of <var>p</var><sub>0</sub> and <var>p</var><sub>1</sub>, and no average is below the smaller of the two. Integrate. (b) The equality is Theorem 1 with the weighted densities <var>&pi;</var><sub>0</sub><var>p</var><sub>0</sub> and <var>&pi;</var><sub>1</sub><var>p</var><sub>1</sub> in place of <var>p</var><sub>0</sub> and <var>p</var><sub>1</sub>; the proof never used that the densities integrate to 1. The inequality holds pointwise, since min(<var>&pi;</var><sub>0</sub><var>u</var>,&nbsp;<var>&pi;</var><sub>1</sub><var>v</var>)&nbsp;&ge;&nbsp;min(<var>&pi;</var><sub>0</sub>,&nbsp;<var>&pi;</var><sub>1</sub>)&thinsp;min(<var>u</var>,&nbsp;<var>v</var>). <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
+            <span class="iddm-proof-label">Proof.</span> The integrand in <a href="#eq-18" class="eq-ref">(18)</a> is a weighted average of <var>p</var><sub>0</sub> and <var>p</var><sub>1</sub> and hence at least their minimum. For <a href="#eq-19" class="eq-ref">(19)</a>, repeat the proof of Theorem 1 with <var>π</var><sub>0</sub><var>p</var><sub>0</sub> and <var>π</var><sub>1</sub><var>p</var><sub>1</sub>. Choose A where <var>π</var><sub>0</sub><var>p</var><sub>0</sub> ≥ <var>π</var><sub>1</sub><var>p</var><sub>1</sub>. Replacing both priors by the smaller of the two gives the lower bound. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
           </p>
           <p class="essay-body">
-            Randomising cannot beat the best deterministic boundary. Unequal priors move the best boundary toward the rarer class but leave a positive Bayes error whenever both classes occur and overlap.
+            If B produces twice as many pins as A, reading <var>b</var> changes sides. The weights for that column are 0.3/3 for A and 2 × 0.2/3 for B. The best region shrinks to {<var>a</var>}. Its probability of error is (1/3) × 0.5 = 1/6.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="events">From error rates to errors that happen</h2>
+          <h2 class="essay-heading" id="events">One decision per pin</h2>
           <p class="essay-body">
-            Theorem 1 bounds error rates. The article asked whether misrepresentation actually occurs; the probability that it does grows with the number of cases.
+            A small probability per pin can matter over a production run. Here each new pin has its own unknown source. Measuring one pin repeatedly would pose a different problem.
           </p>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Corollary 1</span>
             <p class="essay-body">
-              Fix any boundary <var>R</var>, then classify <var>n</var> independent observations, each from A or B with probability &frac12;. Each is misclassified with probability at least <var>&eta;</var>/2, and
+              Fix a deterministic rule. Draw <var>n</var> independent pairs of source and reading from the same model with equal priors. If <var>η</var> &gt; 0, then
             </p>
             <figure id="eq-20" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\Pr(\text{at least one misclassification}) \;\ge\; 1 - \Bigl(1 - \frac{\eta}{2}\Bigr)^{n} \;\longrightarrow\; 1 \quad (n \to \infty)">
               <span class="eq-number">(20)</span>
             </figure>
           </div>
           <p class="essay-body">
-            <span class="iddm-proof-label">Proof.</span> By <a href="../setup/#eq-7" class="eq-ref">(7)</a> with equal priors and by <a href="#eq-8" class="eq-ref">(8)</a>, one observation is misclassified with probability <var>e</var>&nbsp;=&nbsp;&frac12;[<var>P</var><sub>0</sub>(<var>R</var><sup>c</sup>)&nbsp;+&nbsp;<var>P</var><sub>1</sub>(<var>R</var>)]&nbsp;&ge;&nbsp;<var>&eta;</var>/2. The observations are independent and <var>R</var> is fixed, so all <var>n</var> are correct with probability (1&nbsp;&minus;&nbsp;<var>e</var>)<sup><var>n</var></sup>&nbsp;&le;&nbsp;(1&nbsp;&minus;&nbsp;<var>&eta;</var>/2)<sup><var>n</var></sup>. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
+            <span class="iddm-proof-label">Proof.</span> The per-pin error probability <var>e</var> is at least <var>η</var>/2 by <a href="../setup/#eq-7" class="eq-ref">(7)</a> and <a href="#eq-8" class="eq-ref">(8)</a>. Independence gives probability (1 − <var>e</var>)<sup><var>n</var></sup> of getting every pin right. Subtract from one. Since <var>η</var> &gt; 0, the lower bound tends to one. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
           </p>
           <p class="essay-body">
-            <strong>Check.</strong> For the normal classes at <var>d</var>&nbsp;=&nbsp;2.2, <var>&eta;</var>/2&nbsp;&asymp;&nbsp;0.136. The probability of at least one error exceeds 0.5 in 5 observations, 0.94 in 20, and 0.99999 in 100.
+            In the <a href="../#numbers">normal example</a> at <var>d</var> = 2.2, the probability of at least one mistake exceeds 0.5 for five pins, 0.94 for twenty and 0.99999 for a hundred. Even at a hundred, a faultless run remains possible for the optimal rule.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="theorem-2">Theorem 2: the generator inherits the bound</h2>
+          <h2 class="essay-heading" id="theorem-2">What an inspection rule demands of a generator</h2>
           <p class="essay-body">
-            A generator for class A produces observations from its own probability measure <var>Q</var> on the same space. The article asked it to keep identity, so that samples are recognised as A, and to keep difference, so that it reproduces A&rsquo;s variety. Recognition needs a boundary <var>R</var>, and variety is measured by how far <var>Q</var> is from <var>P</var><sub>0</sub>.
+            Suppose a third machine is meant to reproduce A’s output. Its readings have distribution <var>Q</var>. An inspector accepts readings in <var>R</var> as coming from A. A generous inspector could accept every pin. To make acceptance informative we also need to know how often the inspector accepts a pin from B. Total variation measures a third quantity, the largest discrepancy between the generator and A on <em>any</em> event.
           </p>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Theorem 2</span>
-            <p class="essay-body">For every probability measure <var>Q</var> on (<var>X</var>,&nbsp;<var>&Fscr;</var>) and every boundary <var>R</var>&nbsp;&isin;&nbsp;<var>&Fscr;</var>,</p>
-            <figure id="eq-21" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\underbrace{Q(R^{c})}_{\text{samples not recognised}} \;+\; \underbrace{\operatorname{TV}(Q, P_0)}_{\text{variety misrepresented}} \;+\; \underbrace{P_1(R)}_{\text{outsiders recognised}} \;\ge\; \eta">
+            <p class="essay-body">For any probability distribution <var>Q</var> on (<var>X</var>, <var>ℱ</var>) and measurable acceptance region <var>R</var>,</p>
+            <figure id="eq-21" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\underbrace{Q(R^{c})}_{\text{rejection under }Q} \;+\; \underbrace{\operatorname{TV}(Q, P_0)}_{\text{distributional discrepancy}} \;+\; \underbrace{P_1(R)}_{\text{acceptance under B}} \;\ge\; \eta">
               <span class="eq-number">(21)</span>
             </figure>
           </div>
           <p class="essay-body">
-            <span class="iddm-proof-label">Proof.</span> By the definition of total variation <a href="../setup/#eq-5" class="eq-ref">(5)</a>, with <var>S</var>&nbsp;=&nbsp;<var>R</var><sup>c</sup>, <var>Q</var> and <var>P</var><sub>0</sub> disagree about <var>R</var><sup>c</sup> by at most TV(<var>Q</var>,&nbsp;<var>P</var><sub>0</sub>):
+            <span class="iddm-proof-label">Proof.</span> Total variation bounds the discrepancy on every event. Apply <a href="../setup/#eq-5" class="eq-ref">(5)</a> to the particular event of rejection.
           </p>
           <figure id="eq-22" class="queue-machine-equation queue-machine-equation--numbered" data-formula="P_0(R^{c}) \;\le\; Q(R^{c}) + \operatorname{TV}(Q, P_0)">
             <span class="eq-number">(22)</span>
           </figure>
           <p class="essay-body">
-            Add <var>P</var><sub>1</sub>(<var>R</var>) to both sides and apply Theorem 1 to the left-hand side. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
+            Add <var>P</var><sub>1</sub>(<var>R</var>) to both sides of <a href="#eq-22" class="eq-ref">(22)</a>. The left side is at least <var>η</var> by <a href="#eq-8" class="eq-ref">(8)</a>. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
           </p>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Corollary 2</span>
             <p class="essay-body">
-              If the boundary recognises no outsiders, <var>P</var><sub>1</sub>(<var>R</var>)&nbsp;=&nbsp;0, and every sample is recognised, <var>Q</var>(<var>R</var>)&nbsp;=&nbsp;1, then
+              If the inspector accepts a generated pin with probability one, <var>Q</var>(<var>R</var>) = 1, and accepts a B pin with probability zero, <var>P</var><sub>1</sub>(<var>R</var>) = 0, then
             </p>
             <figure id="eq-23" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\operatorname{TV}(Q, P_0) \;\ge\; \eta">
               <span class="eq-number">(23)</span>
             </figure>
           </div>
           <p class="essay-body">
-            A generator that always keeps identity, judged by a recogniser that never lets an outsider through, must misrepresent the class&rsquo;s variety by at least the overlap. This is a precise version of the article&rsquo;s &ldquo;cannot represent identity without eliminating difference&rdquo;. The three terms in <a href="#eq-21" class="eq-ref">(21)</a> can be traded against each other, but their sum cannot go below <var>&eta;</var>.
+            In the gauge example, only reading <var>a</var> can pass such an inspection. The generator must put all its mass there. Its distance from A is 0.5, since <var>P</var><sub>0</sub> assigns the other readings a combined probability of 0.5. The lower bound of 0.4 is valid but loose.
           </p>
           <p class="essay-body">
-            <strong>Check.</strong> In the four-point example, the only non-empty boundary that admits no B is {<var>a</var>}. A generator always recognised by it must output <var>a</var> every time. Its distance from class A is TV&nbsp;=&nbsp;1&nbsp;&minus;&nbsp;0.5&nbsp;=&nbsp;0.5&nbsp;&ge;&nbsp;0.4: it reduces the class to its most typical member, which is mode collapse.
+            For the two normal distributions, the consequence is stronger. Any region with zero probability under B also has zero probability under A, because both densities are positive everywhere. A generator accepted there with probability one would have total variation distance 1 from A.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="summary">Summary</h2>
+          <h2 class="essay-heading" id="summary">What the inequality leaves open</h2>
           <p class="essay-body">
-            Write both errors as integrals of densities against a common reference measure <a href="#eq-10" class="eq-ref">(10)</a>. At each point the boundary fails one class, and the cheapest failure costs the smaller density, so the total error is at least the overlap <a href="#eq-11" class="eq-ref">(11)</a>, with equality for the boundary that follows the larger density <a href="#eq-9" class="eq-ref">(9)</a>. The overlap equals one minus total variation <a href="#eq-13" class="eq-ref">(13)</a>, and it is positive exactly when the classes are not mutually singular (Proposition 1). Randomisation and priors do not remove it <a href="#eq-19" class="eq-ref">(19)</a>; repeated use makes errors certain <a href="#eq-20" class="eq-ref">(20)</a>; and a generator judged by a boundary inherits the bound <a href="#eq-21" class="eq-ref">(21)</a>.
+            The model permits an exact copy, <var>Q</var> = <var>P</var><sub>0</sub>. Then the discrepancy is zero and <a href="#eq-21" class="eq-ref">(21)</a> reduces to the classification result. Any pressure to depart from A’s distribution comes from an additional demand on the inspector’s acceptance and rejection rates.
           </p>
           <p class="essay-body">
-            Continue to <a href="../limits/">Limits</a> for what these results do not establish.
+            Total variation records how much probabilities change. It does not say whether the output has become more uniform, more concentrated or simply different. The <a href="../limits/#generators">next section</a> gives two distributions with the same support and different probabilities.
           </p>
         </section>
 
         <section class="essay-section">
           <h2 class="essay-heading">References</h2>
           <ul class="essay-body queue-machine-references">
-            <li>Billingsley, P. (1995). <em>Probability and Measure</em> (3rd ed.). Wiley. Sections 2, 10 and 32: &sigma;-algebras, measures, the Radon&ndash;Nikodym theorem and the Lebesgue decomposition.</li>
-            <li>Devroye, L., Gy&ouml;rfi, L., &amp; Lugosi, G. (1996). <em>A Probabilistic Theory of Pattern Recognition.</em> Springer. Chapter 2: the Bayes error.</li>
+            <li>Billingsley, P. (1995). <em>Probability and Measure</em> (3rd ed.). Wiley. Sections 2, 10 and 32 on &sigma;-algebras, measures, the Radon&ndash;Nikodym theorem and the Lebesgue decomposition.</li>
+            <li>Devroye, L., Gy&ouml;rfi, L., &amp; Lugosi, G. (1996). <em>A Probabilistic Theory of Pattern Recognition.</em> Springer. Chapter 2 on the Bayes error.</li>
             <li>Le Cam, L. (1986). <em>Asymptotic Methods in Statistical Decision Theory.</em> Springer.</li>
             <li>Neyman, J., &amp; Pearson, E. S. (1933). On the problem of the most efficient tests of statistical hypotheses. <em>Philosophical Transactions of the Royal Society A</em>, 231, 289&ndash;337.</li>
-            <li>Tsybakov, A. B. (2009). <em>Introduction to Nonparametric Estimation.</em> Springer. Chapter 2: distances between measures and two-hypothesis lower bounds.</li>
+            <li>Tsybakov, A. B. (2009). <em>Introduction to Nonparametric Estimation.</em> Springer. Chapter 2 on distances between measures and two-hypothesis lower bounds.</li>
           </ul>
         </section>
 

@@ -1,10 +1,10 @@
-<!-- Identity and Difference section 04: Limits — what the theorems do not establish, each with a counterexample or a refinement. -->
+<!-- Identity and Difference, section 04. Counterexamples and the scope of the classification result. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="What the Identity and Difference theorems do not establish: variation and closeness without overlap, separation to infinity and heavy tails, measure-zero errors, learned boundaries, feature transformations, generator metrics, and concepts." />
+  <meta name="description" content="Examples distinguish overlap from proximity, a learned rule from the Bayes rule, and a shared range of outputs from agreement in distribution." />
   <title>Limits · Identity and Difference · To the Bedrock</title>
   <script src="../../../theme.config.js"></script>
   <script src="../../../js/theme-bootstrap.js"></script>
@@ -57,69 +57,66 @@
       <header class="module-header">
         <h1 class="module-header-title">Limits</h1>
         <p class="module-header-body">
-          The <a href="../derivation/">Derivation</a> shows that every boundary errs exactly when the classes overlap. This section covers what that result does not imply, where an informal reading overstates it, and one point where it corrects the article.
-        </p>
-        <p class="module-header-body">
-          Equation numbers continue from the Derivation, which ends at (23).
+          What happens if the gauge rounds its readings? Even with the same pins and the same two machines, the minimum error in <a href="../derivation/#theorem-1">Theorem 1</a> can change.
         </p>
       </header>
 
       <article class="module-essay">
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="variation">Variation is not overlap</h2>
+          <h2 class="essay-heading" id="variation">A shared endpoint</h2>
           <p class="essay-body">
-            A class can vary enormously and still be perfectly separable. Let class A be uniform on [0,&nbsp;10] and class B uniform on [10,&nbsp;11]. A&rsquo;s members range over ten units, ten times B&rsquo;s spread, yet the boundary <var>R</var>&nbsp;=&nbsp;(&minus;&infin;,&nbsp;10] misses nothing and admits nothing: the single shared point 10 has probability zero under both. Here <var>&eta;</var>&nbsp;=&nbsp;0.
+            Measure diameter relative to a reference value. Suppose A’s readings are uniform on [0, 10] and B’s on [10, 11]. Assign readings up to and including 10 to A. This gets both conditional errors down to zero. The two closed intervals meet at 10, but neither distribution puts positive probability on that reading.
           </p>
           <p class="essay-body">
-            Variation within a class matters only through the overlap it creates. In the normal family, spread and overlap move together, so the article&rsquo;s ratio of between-class distance to within-class spread is a fair summary there. Outside that family the ratio can mislead, because it records how much a class varies and the overlap depends on where that variation puts probability.
-          </p>
-        </section>
-
-        <section class="essay-section">
-          <h2 class="essay-heading" id="closeness">Closeness is not overlap</h2>
-          <p class="essay-body">
-            Classes can be arbitrarily close without overlapping. Class A uniform on [0,&nbsp;1] and class B uniform on [1&nbsp;+&nbsp;<var>&epsilon;</var>,&nbsp;2] are separated by a gap of width <var>&epsilon;</var>, as small as you like, and <var>&eta;</var>&nbsp;=&nbsp;0. The bounded shape in the <a href="../#explore">Overview figure</a> shows the same thing. In the other direction, two normal classes ten standard deviations apart are far from each other and still overlap: <var>&eta;</var>&nbsp;&asymp;&nbsp;5.7&nbsp;&times;&nbsp;10<sup>&minus;7</sup>, small but positive. Distance between the classes does not determine the overlap.
-          </p>
-          <p class="essay-body">
-            Closeness does matter in practice, for a reason outside the theorem. Real observations are measured with noise. If an observation is a true value plus normal noise, however small, then each class has a density that is positive everywhere, and any two such classes overlap. The gap of width <var>&epsilon;</var> fills in. So the bounded counterexample is fragile: with noisy measurement, the theorem applies to every pair of classes, and closeness then controls how large the overlap is.
+            Widen A’s interval to [−100, 10]. Its variance increases. The very same rule still works. Variation within A alone tells us little about the difficulty of identifying A.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="infinity">Separation to infinity</h2>
+          <h2 class="essay-heading" id="closeness">An arbitrarily small gap</h2>
           <p class="essay-body">
-            Separation still affects how large the overlap is. For two unit-spread normal classes whose centres are <var>d</var> apart, the overlap and its behaviour for large <var>d</var> are
+            Now let A be uniform on [0, 1] and B uniform on [1 + <var>ε</var>, 2 + <var>ε</var>], for any <var>ε</var> &gt; 0. No matter how small the gap, a threshold in it separates the sources perfectly.
+          </p>
+          <p class="essay-body">
+            Suppose instead the gauge adds independent normal noise with positive variance to each reading. From any true value, the noise has a positive density at every displacement. Averaging over true values gives two observed densities that are positive everywhere. The overlap is now positive. We changed the instrument while leaving the pins alone.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="infinity">Separation and the number of decisions</h2>
+          <p class="essay-body">
+            For the normal distributions in the <a href="../#explore">first figure</a>, let <var>d</var> be the distance between means in standard deviations. The midpoint rule gives the exact overlap and its large-distance approximation.
           </p>
           <figure id="eq-24" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\eta(d) = 2\,\Phi\!\left(-\tfrac{d}{2}\right) \;\sim\; \frac{4}{d\sqrt{2\pi}}\, e^{-d^{2}/8} \qquad (d \to \infty)">
             <span class="eq-number">(24)</span>
           </figure>
           <p class="essay-body">
-            The approximation follows from the standard normal tail, &Phi;(&minus;<var>x</var>)&nbsp;&asymp;&nbsp;&phi;(<var>x</var>)/<var>x</var>. The overlap is positive at every finite separation and tends to zero quickly: 1.2&nbsp;&times;&nbsp;10<sup>&minus;2</sup> at <var>d</var>&nbsp;=&nbsp;5, 5.7&nbsp;&times;&nbsp;10<sup>&minus;7</sup> at 10, 1.5&nbsp;&times;&nbsp;10<sup>&minus;23</sup> at 20. Errors become arbitrarily rare but never impossible.
+            Here ∼ means that the ratio tends to one. To obtain the approximation, divide the normal tail <var>Φ</var>(−<var>x</var>) by <var>φ</var>(<var>x</var>)/<var>x</var>, where <var>φ</var> is the standard normal density. Both tend to zero. Differentiating numerator and denominator gives a ratio of 1/(1 + 1/<var>x</var><sup>2</sup>), which tends to one. Apply l’Hôpital’s rule and set <var>x</var> = <var>d</var>/2.
           </p>
           <p class="essay-body">
-            &ldquo;Infinite separation&rdquo; is not a configuration the theorem can be applied to. As <var>d</var> grows, class B&rsquo;s probability moves off towards infinity, and no probability measure is left at the end of that process. The limit is a statement about a sequence of pairs, and the theorem applies to each pair in it.
+            At <var>d</var> = 10 the overlap is about 5.7 × 10<sup>−7</sup>. With equal priors, the optimal rule makes about one mistake per 3.5 million decisions on average. Whether that is tolerable depends in part on how many pins the factory ships.
           </p>
           <p class="essay-body">
-            <strong>Two limits, two answers.</strong> With equal priors, the best boundary misclassifies one observation with probability exactly <var>&eta;</var>/2, so Corollary 1 holds with equality for it. The probability of at least one error in <var>n</var> observations is then <var>e</var><sub><var>n</var></sub>(<var>d</var>)&nbsp;=&nbsp;1&nbsp;&minus;&nbsp;(1&nbsp;&minus;&nbsp;<var>&eta;</var>(<var>d</var>)/2)<sup><var>n</var></sup>, and
+            Let <var>e</var><sub><var>n</var></sub>(<var>d</var>) be the probability of at least one error in <var>n</var> independent decisions with that rule and equal priors. Equality holds in <a href="../derivation/#eq-20" class="eq-ref">(20)</a>, so <var>e</var><sub><var>n</var></sub>(<var>d</var>) = 1 − (1 − <var>η</var>(<var>d</var>)/2)<sup><var>n</var></sup>. It matters which quantity we hold fixed.
           </p>
           <figure id="eq-25" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\lim_{d \to \infty} e_n(d) = 0 \;\text{ for each } n, \qquad \lim_{n \to \infty} e_n(d) = 1 \;\text{ for each } d">
             <span class="eq-number">(25)</span>
           </figure>
           <p class="essay-body">
-            For any fixed number of cases, enough separation makes an error vanishingly unlikely; at any fixed separation, enough use makes an error certain. Which describes a real system depends on how <var>&eta;</var> compares with 1/<var>n</var>, the inverse of the number of cases it will ever see. At <var>d</var>&nbsp;=&nbsp;10 the best boundary errs about once in 3.5 million cases.
+            For a fixed batch size, increasing the separation drives the chance of any mistake towards zero. For any fixed finite separation, increasing the batch size drives it towards one. The error probability on the next pin stays the same as on the first.
           </p>
           <p class="essay-body">
-            <strong>The rate is set by the tails.</strong> The fast fall in <a href="#eq-24" class="eq-ref">(24)</a> comes from the thin tails of the normal distribution. For two standard Cauchy classes, a heavy-tailed distribution, the densities again cross at <var>d</var>/2, and
+            The rate of decay in <a href="#eq-24" class="eq-ref">(24)</a> depends on the normal tails. For two Cauchy distributions of scale 1 with locations 0 and <var>d</var>, the midpoint is again optimal. Integrating the density 1/[π(1 + <var>x</var><sup>2</sup>)] above <var>d</var>/2 and doubling the result gives
           </p>
           <figure id="eq-26" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\eta(d) = 1 - \frac{2}{\pi}\arctan\frac{d}{2} \;\sim\; \frac{4}{\pi d} \qquad (d \to \infty)">
             <span class="eq-number">(26)</span>
           </figure>
           <div class="iddm-table-wrap">
             <table class="iddm-table">
-              <caption>Overlap at the same separation, light and heavy tails</caption>
+              <caption>Overlap for two translations of the same density</caption>
               <thead>
-                <tr><th scope="col">Separation <var>d</var></th><th scope="col">Normal classes</th><th scope="col">Cauchy classes</th></tr>
+                <tr><th scope="col">Separation <var>d</var></th><th scope="col">Normal (standard deviation 1)</th><th scope="col">Cauchy (scale 1)</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">2.2</th><td>0.271</td><td>0.470</td></tr>
@@ -130,43 +127,43 @@
             </table>
           </div>
           <p class="essay-body">
-            Ten units apart, normal classes are practically separable; Cauchy classes still share 12.6% of their mass. Doubling the distance only halves the Cauchy overlap.
+            At a distance of 10 the Cauchy overlap is still about 0.126. Doubling the distance to 20 roughly halves it. Both columns measure distance in the same units. The Cauchy distribution has no finite standard deviation.
           </p>
           <p class="essay-body">
-            The overlap still vanishes in the limit for any shape. If both classes have the same density <var>f</var>, one centred at 0 and the other at <var>d</var>, every point <var>x</var> is at least <var>d</var>/2 from one of the two centres: |<var>x</var>|&nbsp;&ge;&nbsp;<var>d</var>/2 or |<var>x</var>&nbsp;&minus;&nbsp;<var>d</var>|&nbsp;&ge;&nbsp;<var>d</var>/2. Bounding the smaller density by the density belonging to the farther centre gives min(<var>f</var>(<var>x</var>),&nbsp;<var>f</var>(<var>x</var>&nbsp;&minus;&nbsp;<var>d</var>))&nbsp;&le;&nbsp;<var>f</var>(<var>x</var>)&thinsp;1{|<var>x</var>|&nbsp;&ge;&nbsp;<var>d</var>/2}&nbsp;+&nbsp;<var>f</var>(<var>x</var>&nbsp;&minus;&nbsp;<var>d</var>)&thinsp;1{|<var>x</var>&nbsp;&minus;&nbsp;<var>d</var>|&nbsp;&ge;&nbsp;<var>d</var>/2}. Integrating both terms,
+            There is a short argument for why overlap tends to zero for <em>any</em> translated density. Let the readings have the laws of <var>Z</var> and <var>Z</var> + <var>d</var>, where <var>Z</var> has density <var>f</var> and <var>d</var> &gt; 0. Try the midpoint rule even if it is suboptimal. Its two errors are Pr(<var>Z</var> &gt; <var>d</var>/2) and Pr(<var>Z</var> ≤ −<var>d</var>/2). The events are disjoint and the endpoints have zero mass. By <a href="../derivation/#eq-8" class="eq-ref">(8)</a>,
           </p>
-          <figure id="eq-27" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\eta(d) \;\le\; 2\,\Pr\!\left(\lvert X \rvert \ge \tfrac{d}{2}\right), \qquad X \sim f">
+          <figure id="eq-27" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\eta(d) \;\le\; \Pr\!\left(\lvert Z \rvert \ge \tfrac{d}{2}\right), \qquad Z \sim f">
             <span class="eq-number">(27)</span>
           </figure>
           <p class="essay-body">
-            which tends to zero for every probability distribution, at a rate set by how much probability <var>f</var> puts far from its centre. As in <a href="#closeness">Closeness is not overlap</a>, the distance between centres does not determine the overlap by itself.
+            The probability on the right tends to zero as <var>d</var> grows. This argument needs neither symmetry nor a finite mean.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="measure-zero">Small overlaps and probability-zero errors</h2>
+          <h2 class="essay-heading" id="measure-zero">What a zero error rate guarantees</h2>
           <p class="essay-body">
-            Proposition 1 distinguishes zero overlap from positive overlap and says nothing about size. A positive overlap can be negligible, as in the ten-standard-deviation example, and the theorem gives no threshold above which the error starts to matter. That depends on the costs of the two errors, as the article argued.
+            Return to the <a href="#variation">shared endpoint</a>. Two rules can disagree about a reading of exactly 10 and still have zero error under both continuous distributions. The error criterion leaves the label at that point undetermined.
           </p>
           <p class="essay-body">
-            In the other direction, <var>&eta;</var>&nbsp;=&nbsp;0 does not mean errors cannot happen. It means they happen with probability zero. In the uniform example above, an observation exactly at 10 is possible in principle; it has probability zero under both classes, so it does not count. Probability theory speaks of events &ldquo;almost surely&rdquo; for this reason.
-          </p>
-        </section>
-
-        <section class="essay-section">
-          <h2 class="essay-heading" id="learned">Learned boundaries only add error</h2>
-          <p class="essay-body">
-            The theorem covers every measurable boundary, including one learned from data. Once training is complete, a learned boundary <var>R&#x0302;</var> is one particular set, and Theorem 1 applies to it. Averaging over training samples, the expected total error of a learning procedure is therefore also at least <var>&eta;</var>. The difference between what a learner achieves and <var>&eta;</var> is its estimation error, the cost of not knowing <var>P</var><sub>0</sub> and <var>P</var><sub>1</sub>.
-          </p>
-          <p class="essay-body">
-            The theorem says nothing about how quickly that estimation error shrinks with more data. That depends on how complex the best boundary is and how much data is available, the subject of statistical learning theory, and it is where closeness and variation return: a narrow gap or a highly varied class needs more data to locate.
+            If the gauge rounds to the nearest integer, a displayed 10 now represents an interval. A produces that reading with probability 0.5/10 = 0.05 and B with probability 0.5/1 = 0.5. No other displayed integer is shared. The overlap after rounding is exactly 0.05.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="features">Features cannot reduce the overlap of what was observed</h2>
+          <h2 class="essay-heading" id="learned">What a learner can improve</h2>
           <p class="essay-body">
-            The article said that only a better representation moves the trade-off curve and reduces both errors. Proposition 3 narrows that claim. A representation is a measurable map <var>T</var> from observations to features. Applying it turns each class into a distribution of features, <var>P</var><sub>0</sub>&thinsp;&#x2218;&thinsp;<var>T</var><sup>&minus;1</sup> and <var>P</var><sub>1</sub>&thinsp;&#x2218;&thinsp;<var>T</var><sup>&minus;1</sup>, with overlap <var>&eta;</var><sub><var>T</var></sub>.
+            Train a classifier on a sample and evaluate it on a fresh pin drawn independently from the same population. Conditional on the training sample and any random seed, the fitted rule has a fixed decision region. Its test error is at least the Bayes error for the specified priors. Averaging over training samples preserves the inequality. The argument gives no such guarantee for the error measured on the training sample itself.
+          </p>
+          <p class="essay-body">
+            The gap above Bayes error is called <em>excess risk</em>. Some of it can persist even with unlimited data. For example, suppose A produces only readings −1 and 1, each with probability one half, and B always produces 0. The rule “choose A at either extreme” is perfect. No single threshold can implement it. With equal priors the best threshold misses one of A’s two readings and gets one pin in four wrong.
+          </p>
+        </section>
+
+        <section class="essay-section">
+          <h2 class="essay-heading" id="features">What a feature can preserve</h2>
+          <p class="essay-body">
+            In that last example a threshold on the absolute value of the reading works perfectly. Has the transformation made the sources easier to distinguish? For threshold rules, yes. For unrestricted rules, we already had a perfect decision. Let <var>T</var> be any measurable function of the reading. The distribution of the resulting feature under source <var>i</var> is <var>P</var><sub>i</sub> ∘ <var>T</var><sup>−1</sup>. Write <var>η</var><sub><var>T</var></sub> for the overlap of the two feature distributions.
           </p>
           <div class="iddm-statement iddm-statement--theorem">
             <span class="iddm-statement-label">Proposition 3 · Features and overlap</span>
@@ -174,54 +171,54 @@
               <span class="eq-number">(28)</span>
             </figure>
             <p class="essay-body">
-              Equality holds for <var>T</var>&nbsp;=&nbsp;<var>p</var><sub>0</sub>, the share of the combined mass that belongs to A.
+              Equality holds, for example, for the feature <var>T</var> = <var>p</var><sub>0</sub> from <a href="../setup/#densities">Setup</a>.
             </p>
           </div>
           <p class="essay-body">
-            <span class="iddm-proof-label">Proof.</span> Every event about features, <var>T</var>&nbsp;&isin;&nbsp;<var>B</var>, is the event <var>T</var><sup>&minus;1</sup>(<var>B</var>) about observations, so the supremum defining the left-hand TV runs over a sub-collection of the sets in <a href="../setup/#eq-5" class="eq-ref">(5)</a> and cannot be larger. Lemma 1 turns this into the statement about overlaps. For equality, the optimal boundary <var>R</var><sup>*</sup>&nbsp;=&nbsp;{<var>p</var><sub>0</sub>&nbsp;&ge;&nbsp;&frac12;} is itself an event about the feature <var>p</var><sub>0</sub>, because <var>p</var><sub>0</sub>&nbsp;+&nbsp;<var>p</var><sub>1</sub>&nbsp;=&nbsp;1. So a boundary on that feature already reaches error <var>&eta;</var>. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
+            <span class="iddm-proof-label">Proof.</span> Every event <var>B</var> in feature space corresponds to an event <var>T</var><sup>−1</sup>(<var>B</var>) in reading space. The supremum in <a href="../setup/#eq-5" class="eq-ref">(5)</a> can only decrease when restricted to those events. Apply <a href="../derivation/#eq-13" class="eq-ref">(13)</a> to obtain the overlap inequality. For <var>T</var> = <var>p</var><sub>0</sub>, the event <var>T</var> ≥ ½ recovers the optimal region <a href="../derivation/#eq-9" class="eq-ref">(9)</a> up to a null set, since <var>p</var><sub>0</sub> + <var>p</var><sub>1</sub> = 1 almost everywhere. Hence this feature attains the original minimum. <span class="iddm-qed" aria-label="End of proof">&#8718;</span>
           </p>
           <p class="essay-body">
-            So a representation computed from the same observations can never separate the classes better than the observations themselves. &ldquo;Better features&rdquo; in the article means one of two things. Either the features bring a simple boundary, such as a threshold or a linear rule, closer to the best boundary on the raw data, which lowers the error a practical classifier achieves but not <var>&eta;</var>. Or they come from new observations, a different instrument or more context, which changes the space <var>X</var> itself and can lower <var>&eta;</var>. The article&rsquo;s higher ROC curve is reachable only in the second sense, or relative to a weaker starting representation.
+            A second measurement, such as a tool mark left by one machine, may supply information absent from the diameter. The relevant distributions would then be those of the pair (diameter, tool mark).
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="generators">Generation needs a recogniser</h2>
+          <h2 class="essay-heading" id="generators">Matching the range of outputs</h2>
           <p class="essay-body">
-            Theorem 2 involves a boundary. Without one, the tension between identity and difference does not follow from the definitions alone. The support-based precision and recall of Kynk&auml;&auml;nniemi et al. (2019), on which the article&rsquo;s generator panel was modelled, give an example.
+            Suppose we check a generator by asking two questions. What fraction of its readings lie in the support of A? What fraction of A’s readings lie in the support of the generator? Here the support consists of points whose every open neighbourhood has positive probability. These are idealised population measures of coverage. Estimating support from a finite sample is a separate problem.
           </p>
           <p class="essay-body">
-            Let class A be uniform on [0,&nbsp;1], and let a generator <var>Q</var> produce a triangular distribution on [0,&nbsp;1], peaked at &frac12;. Every generated sample lies in A&rsquo;s support, so support precision is 1. A&rsquo;s whole support is covered by <var>Q</var>&rsquo;s, so support recall is 1. Yet <var>Q</var> is not <var>P</var><sub>0</sub>:
+            Take A uniform on [0, 1] and a generator with a symmetric triangular density <var>q</var> on the same interval. Both coverage fractions are one. Yet the generator puts three quarters of its probability in the middle half of the interval, where A puts only half.
           </p>
           <figure id="eq-29" class="queue-machine-equation queue-machine-equation--numbered" data-formula="\operatorname{TV}(Q, P_0) = \int_0^1 \bigl(q(x) - 1\bigr)^{+} dx = 0.25, \qquad q(x) = 2 - 4\,\lvert x - \tfrac{1}{2} \rvert">
             <span class="eq-number">(29)</span>
           </figure>
           <p class="essay-body">
-            The generator over-produces typical members and under-produces the edges, the start of the &ldquo;eliminating difference&rdquo; failure, and both support metrics score it as perfect. The theorem&rsquo;s guarantee is stated in total variation, which does register the distortion. The trade-off in Theorem 2 appears when the generator must also pass a recogniser that excludes neighbours; that is where the overlap enters.
+            The superscript + takes the positive part. The triangle above height 1 has base ½ and height 1, so its area is ¼. Total variation detects the discrepancy even though the supports coincide. Nothing in this calculation involves a second source B or an inspector. Those enter with the additional requirements in <a href="../derivation/#theorem-2">Theorem 2</a>.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="concepts">Concepts are not given as distributions</h2>
+          <h2 class="essay-heading" id="concepts">Who supplies the labels?</h2>
           <p class="essay-body">
-            Everything here assumes that a class is a fixed probability measure on a fixed space of observations. For statistical tests and trained classifiers that is a modelling choice made explicitly. For the concepts in the article&rsquo;s coda it is a substantive assumption, and the theorems cannot test it.
+            We could settle a dispute about the pin by consulting the factory record. The argument assumes that there is a source label against which a decision can be checked. It gives no procedure for deciding what should count as a source.
           </p>
           <p class="essay-body">
-            Wittgenstein&rsquo;s family resemblance (<em>Philosophical Investigations</em>, &sect;&sect;66&ndash;67) concerns the structure inside a concept: its members need share no single common feature. The theorems concern overlap between concepts. A concept held together by overlapping similarities rather than one shared feature may well overlap more with its neighbours, but that is a claim about concepts, not a consequence of the mathematics. Concepts also change with use and context, and a fixed measure has no place for that. The theorems apply to concepts only insofar as concepts behave like distributions, and the mathematics cannot decide whether they do.
+            Consider Wittgenstein’s discussion of games in <em>Philosophical Investigations</em> (§§66–67). A card game can resemble a board game in one respect and a competitive sport in another. This observation about how we use a word supplies neither a distribution of examples nor a sampling rule. To measure overlap we would first have to specify both, along with a contrasting category and the descriptions available to the classifier.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="what-holds">What holds</h2>
+          <h2 class="essay-heading" id="what-holds">Two different questions about the same pin</h2>
           <p class="essay-body">
-            If two classes share probability mass, every boundary between them, chosen by any method, learned or designed, deterministic or randomised, misclassifies with probability at least half the overlap per case under equal priors. Repeated use makes errors certain. A generator judged by a boundary that excludes neighbours inherits the same floor. Lowering that floor requires classes that share less mass, which in practice means observing something new. Otherwise the boundary will err, and what remains to choose is which error to prefer.
+            “Which machine made it?” and “Will it fit this hole?” can be asked of the same pin. If fit is defined by a diameter tolerance and we know the exact diameter, the second question has a determinate answer even when the machines produce identical distributions. In that case the diameter tells us nothing about which machine made the pin. It tells us exactly what we need to know about fit.
           </p>
         </section>
 
         <section class="essay-section">
           <h2 class="essay-heading">References</h2>
           <ul class="essay-body queue-machine-references">
-            <li>Devroye, L., Gy&ouml;rfi, L., &amp; Lugosi, G. (1996). <em>A Probabilistic Theory of Pattern Recognition.</em> Springer. Chapter 2: the Bayes error and transformations of the observation.</li>
+            <li>Devroye, L., Gy&ouml;rfi, L., &amp; Lugosi, G. (1996). <em>A Probabilistic Theory of Pattern Recognition.</em> Springer. Chapter 2 on the Bayes error and transformations of the observation.</li>
             <li>Kynk&auml;&auml;nniemi, T., Karras, T., Laine, S., Lehtinen, J., &amp; Aila, T. (2019). Improved precision and recall metric for assessing generative models. <em>Advances in Neural Information Processing Systems</em>, 32.</li>
             <li>Sajjadi, M. S. M., Bachem, O., Lucic, M., Bousquet, O., &amp; Gelly, S. (2018). Assessing generative models via precision and recall. <em>Advances in Neural Information Processing Systems</em>, 31.</li>
             <li>Tsybakov, A. B. (2009). <em>Introduction to Nonparametric Estimation.</em> Springer. Chapter 2.</li>

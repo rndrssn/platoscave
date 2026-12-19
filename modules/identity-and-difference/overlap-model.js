@@ -4,21 +4,13 @@
 (function exposeOverlapModel(scope) {
   const X_MIN = -4.5;
   const X_MAX = 8.5;
-  // Half-width of the bounded (triangular) classes. Their supports become disjoint once the separation reaches 2 * TRIANGLE_HALF_WIDTH.
+  // Half-width of the bounded (triangular) classes. Their overlap vanishes once the separation reaches 2 * TRIANGLE_HALF_WIDTH.
   const TRIANGLE_HALF_WIDTH = 2;
   const PLOT = { left: 30, right: 520, base: 150, top: 16, yMax: 0.55 };
 
-  // Abramowitz & Stegun 7.1.26; accurate to about 1e-7, ample for figures and for the tests' tolerances.
-  function erf(x) {
-    const sign = x < 0 ? -1 : 1;
-    const a = Math.abs(x);
-    const t = 1 / (1 + 0.3275911 * a);
-    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
-    return sign * y;
-  }
-
   // Numerical Recipes erfcc: fractional error below 1.2e-7 everywhere, so far tails keep their relative accuracy where 1 - cdf would cancel to noise.
   function erfc(x) {
+    if (x === 0) return 1;
     const z = Math.abs(x);
     const t = 1 / (1 + 0.5 * z);
     const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
@@ -32,7 +24,7 @@
       return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
     },
     cdf(x, mu) {
-      return 0.5 * (1 + erf((x - mu) / Math.SQRT2));
+      return 0.5 * erfc((mu - x) / Math.SQRT2);
     },
     upperTail(x, mu) {
       return 0.5 * erfc((x - mu) / Math.SQRT2);
@@ -77,12 +69,12 @@
     return SHAPES[id] || gaussian;
   }
 
-  // Class A is centred at 0, class B at the separation d. The boundary R = (-inf, t] is labelled A.
+  // Class A is centred at 0, class B at the separation d. The decision region R = (-inf, t] is labelled A.
   function errors(shapeId, separation, threshold) {
     const shape = shapeOf(shapeId);
-    const missed = 1 - shape.cdf(threshold, 0);
+    const missed = shape.upperTail ? shape.upperTail(threshold, 0) : 1 - shape.cdf(threshold, 0);
     const admitted = shape.cdf(threshold, separation);
-    return { missed, admitted, total: missed + admitted };
+    return { missed, admitted, total: missed + admitted, equalPriorRisk: (missed + admitted) / 2 };
   }
 
   // For two copies of one symmetric unimodal shape the densities cross at d/2, so the overlap is twice one tail.
@@ -103,6 +95,13 @@
 
   function optimalThreshold(separation) {
     return separation / 2;
+  }
+
+  // Identical laws tie everywhere. Separated triangles tie throughout the gap.
+  function isOptimalThreshold(shapeId, separation, threshold) {
+    if (separation === 0 || threshold === optimalThreshold(separation)) return true;
+    return shapeId === 'bounded' && threshold >= TRIANGLE_HALF_WIDTH &&
+      threshold <= separation - TRIANGLE_HALF_WIDTH;
   }
 
   // Midpoint rule over a wide window; used by the tests to confirm the closed form above.
@@ -179,7 +178,7 @@
       if (inR.has(point)) admitted += DISCRETE.P1[point];
       else missed += DISCRETE.P0[point];
     });
-    return { missed, admitted, total: missed + admitted };
+    return { missed, admitted, total: missed + admitted, equalPriorRisk: (missed + admitted) / 2 };
   }
 
   function discreteOverlap() {
@@ -196,7 +195,7 @@
 
   const model = {
     X_MIN, X_MAX, TRIANGLE_HALF_WIDTH, PLOT, POINTS, DISCRETE,
-    shapeOf, errors, overlap, normalOverlapAsymptotic, totalVariation, optimalThreshold, numericOverlap,
+    shapeOf, errors, overlap, normalOverlapAsymptotic, totalVariation, optimalThreshold, isOptimalThreshold, numericOverlap,
     geometry, px, py, discreteErrors, discreteOverlap, allRegions
   };
 

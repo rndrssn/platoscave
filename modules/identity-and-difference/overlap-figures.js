@@ -1,11 +1,15 @@
-// Drives the Identity and Difference module figures: the overlap explorer (separation, boundary, class shape) and the four-point boundary picker.
+// Drives the Identity and Difference module figures: the overlap explorer (separation, threshold, density shape) and the four-point decision rule picker.
 'use strict';
 
 (function initOverlapFigures() {
   const model = window.IDENTITY_DIFFERENCE_OVERLAP;
   if (!model) return;
 
-  const pct = (n) => (n * 100).toFixed(1) + '%';
+  function pct(n) {
+    if (n > 0 && n < 0.0005) return '<0.1%';
+    if (n < 1 && n > 0.9995) return '>99.9%';
+    return (n * 100).toFixed(1) + '%';
+  }
 
   function initExplorer(root) {
     const controls = root.querySelector('[data-iddm-controls]');
@@ -37,22 +41,25 @@
       el('label-b').setAttribute('x', g.centreBX);
 
       out('separation').textContent = d.toFixed(1);
-      out('boundary').textContent = t.toFixed(1);
+      out('boundary').textContent = t.toFixed(2).replace(/(\.\d)0$/, '$1');
       out('missed').textContent = pct(err.missed);
       out('admitted').textContent = pct(err.admitted);
       out('total').textContent = pct(err.total);
+      out('risk').textContent = pct(err.equalPriorRisk);
       out('eta').textContent = pct(eta);
 
-      // Rounding can make total and eta print identically at the optimum; compare the printed values to choose the wording.
+      const optimalHere = model.isOptimalThreshold(shapeId, d, t);
       let verdict;
-      if (eta < 5e-4 && err.total < 5e-4) {
-        verdict = 'No overlap, and this boundary makes no errors: a perfect boundary exists.';
-      } else if (eta < 5e-4) {
-        verdict = 'No overlap: a perfect boundary exists, but this one is misplaced.';
-      } else if (pct(err.total) === pct(eta)) {
-        verdict = 'This boundary reaches the minimum. No boundary does better than the overlap.';
+      if (d === 0) {
+        verdict = 'Identical distributions. Every threshold gives an error probability of 50% with equal priors.';
+      } else if (eta === 0) {
+        verdict = optimalHere
+          ? 'This threshold separates the sources perfectly.'
+          : 'The distributions have zero overlap. The midpoint gives zero errors.';
+      } else if (optimalHere) {
+        verdict = 'The midpoint minimises the sum of the two rates.';
       } else {
-        verdict = 'Total error is above the overlap. Move the boundary to where the curves cross to reach the minimum.';
+        verdict = 'The sum exceeds the minimum. Moving the threshold to the midpoint reduces it.';
       }
       out('verdict').textContent = verdict;
     }
@@ -96,9 +103,10 @@
       out('missed').textContent = err.missed.toFixed(1);
       out('admitted').textContent = err.admitted.toFixed(1);
       out('total').textContent = err.total.toFixed(1);
+      out('risk').textContent = err.equalPriorRisk.toFixed(2);
       out('verdict').textContent = Math.abs(err.total - eta) < 1e-9
-        ? 'Minimum reached: total error equals the overlap η = 0.4.'
-        : 'Total error exceeds η = 0.4 by ' + (err.total - eta).toFixed(1) + '.';
+        ? 'The sum equals the overlap of ' + eta.toFixed(1) + '.'
+        : 'The sum exceeds the minimum of ' + eta.toFixed(1) + ' by ' + (err.total - eta).toFixed(1) + '.';
     }
 
     buttons.forEach((button) => {

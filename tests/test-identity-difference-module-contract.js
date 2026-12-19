@@ -33,6 +33,22 @@ assert.strictEqual(model.overlap('bounded', gap), 0, 'Bounded classes stop overl
 assert.strictEqual(model.errors('bounded', gap + 0.2, gap / 2 + 0.1).total, 0, 'Proposition 1: disjoint classes admit a perfect boundary');
 assert(model.overlap('bounded', gap - 0.2) > 0, 'Bounded classes overlap just below separation 2w');
 
+// The explorer steps separation by tenths. Every midpoint must be selectable.
+for (const shape of ['gaussian', 'bounded']) {
+  for (let i = 0; i <= 60; i++) {
+    const d = i / 10;
+    const t = model.optimalThreshold(d);
+    assert(model.isOptimalThreshold(shape, d, t));
+    close(model.errors(shape, d, t).equalPriorRisk, model.overlap(shape, d) / 2, 1e-12, 'Bayes risk at midpoint');
+    assert(model.isOptimalThreshold(shape, 0, t), 'Every threshold minimises risk for identical laws');
+  }
+}
+assert(model.isOptimalThreshold('bounded', 5, 2) && model.isOptimalThreshold('bounded', 5, 3));
+assert(!model.isOptimalThreshold('bounded', 5, 1.95));
+assert(!model.isOptimalThreshold('bounded', 4, 2.05));
+assert(!model.isOptimalThreshold('gaussian', 6, 3.05), 'Matching rounded percentages do not imply optimality');
+assert(model.errors('gaussian', 6, -3).admitted > 0, 'A thin tail still has positive probability');
+
 // ── Model: the four-point example ────────────────────────────────────────
 close(model.discreteOverlap(), 0.4, 1e-12, 'Four-point overlap is 0.4');
 const regions = model.allRegions();
@@ -45,6 +61,15 @@ const tv = Math.max(...regions.map((r) => Math.abs(
   r.reduce((s, p) => s + model.DISCRETE.P0[p], 0) - r.reduce((s, p) => s + model.DISCRETE.P1[p], 0)
 )));
 close(tv, 0.6, 1e-12, 'Four-point total variation is 0.6');
+const risk = (r, priorA) => {
+  const err = model.discreteErrors(r);
+  return priorA * err.missed + (1 - priorA) * err.admitted;
+};
+close(Math.min(...regions.map(r => risk(r, 1 / 3))), 1 / 6, 1e-12, 'Unequal priors in the gauge example');
+close(risk(['a'], 1 / 3), 1 / 6, 1e-12, 'Only reading a favours A with prior 1/3');
+const reversed = model.discreteErrors(['c', 'd']);
+close(reversed.total, 1.6, 1e-12, 'A sum of conditional rates can exceed one');
+close(reversed.equalPriorRisk, 0.8, 1e-12, 'The same rule has equal-prior error probability 0.8');
 const pointMassTv = Math.max(...regions.map((r) => Math.abs((r.includes('a') ? 1 : 0) - r.reduce((s, p) => s + model.DISCRETE.P0[p], 0))));
 close(pointMassTv, 0.5, 1e-12, 'Corollary 2 check: a generator collapsed to a is 0.5 from class A');
 assert(pointMassTv >= model.discreteOverlap(), 'Corollary 2: TV(Q, P0) >= overlap');
@@ -70,9 +95,9 @@ assert.deepStrictEqual([2.2, 5, 10, 20].map((d) => model.overlap('cauchy', d).to
 close(model.overlap('cauchy', 1e6) * Math.PI * 1e6 / 4, 1, 1e-6, 'Cauchy overlap decays like 4 / (pi d)');
 assert.strictEqual(Math.round(2 / model.overlap('gaussian', 10) / 1e5) / 10, 3.5, 'One error in about 3.5 million cases at d=10');
 for (const d of [1, 3, 6, 12]) {
-  const tailBound = 2 * 2 * model.shapeOf('cauchy').upperTail(d / 2, 0);
+  const tailBound = 2 * model.shapeOf('cauchy').upperTail(d / 2, 0);
   assert(model.overlap('cauchy', d) <= tailBound + 1e-12, `Bound (27) for Cauchy (d=${d})`);
-  assert(model.overlap('gaussian', d) <= 2 * 2 * model.shapeOf('gaussian').upperTail(d / 2, 0) + 1e-12, `Bound (27) for normal (d=${d})`);
+  assert(model.overlap('gaussian', d) <= 2 * model.shapeOf('gaussian').upperTail(d / 2, 0) + 1e-12, `Bound (27) for normal (d=${d})`);
 }
 
 // ── Pages: IA, scripts and equations ─────────────────────────────────────
@@ -153,17 +178,21 @@ assert(/id="iddm-separation"[^>]*value="2\.2"/.test(overview) && /id="iddm-bound
 
 const pct = (n) => (n * 100).toFixed(1) + '%';
 const defaults = model.errors('gaussian', 2.2, 1.1);
+assert(/id="iddm-boundary"[^>]*step="0\.05"/.test(overview), 'Odd tenths of separation require half-tenth thresholds');
 const outOf = (src, key) => (src.match(new RegExp(`data-iddm-out="${key}"[^>]*>([^<]*)<`)) || [])[1];
 assert.strictEqual(outOf(overview, 'missed'), pct(defaults.missed), 'Static missed readout');
 assert.strictEqual(outOf(overview, 'admitted'), pct(defaults.admitted), 'Static admitted readout');
 assert.strictEqual(outOf(overview, 'total'), pct(defaults.total), 'Static total readout');
 assert.strictEqual(outOf(overview, 'eta'), pct(model.overlap('gaussian', 2.2)), 'Static overlap readout');
 
+assert.strictEqual(outOf(overview, 'risk'), pct(defaults.equalPriorRisk), 'Static equal-prior risk');
+
 const derivation = html['derivation/index.html'];
 const pressed = [...derivation.matchAll(/data-iddm-point="([a-d])" aria-pressed="(true|false)"/g)];
 assert.deepStrictEqual(pressed.map((m) => m[1]), model.POINTS, 'Picker offers each of the four points');
 const startRegion = pressed.filter((m) => m[2] === 'true').map((m) => m[1]);
 const startErrors = model.discreteErrors(startRegion);
+assert.strictEqual(outOf(derivation, 'risk'), startErrors.equalPriorRisk.toFixed(2), 'Static picker equal-prior risk');
 assert.strictEqual(outOf(derivation, 'missed'), startErrors.missed.toFixed(1), 'Static picker missed readout');
 assert.strictEqual(outOf(derivation, 'admitted'), startErrors.admitted.toFixed(1), 'Static picker admitted readout');
 assert.strictEqual(outOf(derivation, 'total'), startErrors.total.toFixed(1), 'Static picker total readout');

@@ -87,7 +87,7 @@
       slug: 'identity-and-difference',
       path: 'identity-and-difference/',
       status: '',
-      descriptor: 'Why no boundary between overlapping classes escapes both errors, proved step by step.',
+      descriptor: 'How accurately can a measurement distinguish two sources?',
       sections: 'Overview / Setup / Derivation / Limits'
     }
   ];

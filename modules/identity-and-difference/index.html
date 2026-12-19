@@ -1,10 +1,10 @@
-<!-- Identity and Difference module root (section 01): why no boundary between overlapping classes escapes both errors. -->
+<!-- Identity and Difference, section 01. Conditional errors and equal-prior risk for two sources. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="When two classes share probability mass, every boundary between them misclassifies with positive probability. An interactive overview of the result, proved step by step in this module." />
+  <meta name="description" content="How accurately can a measurement distinguish two sources? Vary the decision threshold and compare the two conditional error rates with the probability of a wrong decision." />
   <title>Identity and Difference · To the Bedrock</title>
   <script src="../../theme.config.js"></script>
   <script src="../../js/theme-bootstrap.js"></script>
@@ -56,62 +56,62 @@
       <header class="module-header">
         <h1 class="module-header-title">Identity and Difference</h1>
         <p class="module-header-body">
-          The article <a href="../../articles/identity-and-difference/">Identity and Difference</a> argued that hypothesis tests, classifiers and generative models share one trade-off: a boundary around a class whose members vary and whose neighbours resemble it cannot avoid both kinds of error. This module proves the claim and states the conditions under which it holds.
+          Two machines, A and B, make pins. You find a loose pin on the factory floor. You know its exact diameter and the distribution of diameters from each machine. Which machine made it?
         </p>
         <p class="module-header-body">
-          It assumes basic probability: distributions, densities and integrals. Measure-theoretic terms are introduced one at a time in <a href="./setup/">Setup</a>, each with a worked example.
+          The pin came from one machine even if its diameter is common to both. The <a href="../../articles/identity-and-difference/">companion article</a> asks how much variation a category can accommodate before it loses its identity. Here the identity of each machine is settled in advance. What we can calculate is how often a judgement about origin will be wrong.
         </p>
       </header>
 
       <article class="module-essay">
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="claim">The claim</h2>
+          <h2 class="essay-heading" id="claim">What counts as an error?</h2>
           <p class="essay-body">
-            Two classes, A and B, each produce observations. A boundary labels every possible observation as A or B. It makes two kinds of error: it can <strong>miss</strong> a member of A by labelling it B, and it can <strong>admit</strong> a member of B by labelling it A. The first loses part of A&rsquo;s variety; the second lets an outsider pass as a member.
+            Suppose you must name one of the machines on the evidence of diameter alone. You could always answer A. You would misclassify 0% of the pins from A and 100% of those from B. Each percentage has its own denominator.
           </p>
           <p class="essay-body">
-            The result proved in this module is:
+            If the machines contribute equally to the batch, that rule gets half the pins wrong. If A supplies nine pins in ten, the same rule gets one in ten wrong. The mix of sources determines how much weight each conditional error rate carries.
           </p>
           <div class="iddm-statement iddm-statement--theorem">
-            <span class="iddm-statement-label">The result, informally</span>
+            <span class="iddm-statement-label">The best possible decision from one measurement</span>
             <p class="essay-body">
-              If the two classes share any probability mass, then every boundary, however it is drawn, misses or admits with positive probability. The smallest total error any boundary can achieve equals the amount of shared mass, called the <em>overlap</em> and written <var>&eta;</var>. If the classes share no mass, a boundary with no errors exists.
+              The smallest possible <strong>sum of the two conditional error rates</strong> is the overlap <var>η</var> of the two distributions. With equally likely sources, the smallest probability of a wrong decision is <strong><var>η</var>/2</strong>.
             </p>
           </div>
           <p class="essay-body">
-            The condition runs both ways: errors are unavoidable if and only if the overlap is positive. Variation within a class is not sufficient on its own, and neither is closeness between classes; <a href="./limits/">Limits</a> gives a counterexample for each.
+            Consider a narrow band of diameters. If you say A throughout that band, the B curve contributes its area there to the sum of errors. If you say B, the A curve contributes instead. Take the smaller area in each band. As the bands narrow, the sum approaches the area under the lower of the two curves. That area is the overlap.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="explore">The overlap on a line</h2>
+          <h2 class="essay-heading" id="explore">Moving the threshold</h2>
           <p class="essay-body">
-            The figure shows two classes on a line. Everything left of the vertical boundary is labelled A. The grey region is the overlap, the mass under both curves at once. The coloured regions are the errors of the current boundary.
+            The horizontal axis shows deviations from A’s mean diameter. Readings at or below the threshold go to A. Move the vertical line to the right. In the strip you have just crossed, you correct the mistakes on pins from A and introduce mistakes on pins from B. The grey area stays fixed.
           </p>
 
           <figure class="iddm-figure" data-iddm-explorer>
             <div class="iddm-controls" data-iddm-controls hidden>
-              <div class="iddm-button-row" role="group" aria-label="Class shape">
-                <button type="button" class="iddm-button" data-iddm-shape="gaussian" aria-pressed="true">Unbounded (normal)</button>
-                <button type="button" class="iddm-button" data-iddm-shape="bounded" aria-pressed="false">Bounded (triangular)</button>
+              <div class="iddm-button-row" role="group" aria-label="Distribution of readings">
+                <button type="button" class="iddm-button" data-iddm-shape="gaussian" aria-pressed="true">Normal</button>
+                <button type="button" class="iddm-button" data-iddm-shape="bounded" aria-pressed="false">Triangular</button>
               </div>
               <div>
-                <label class="iddm-control-label" for="iddm-separation">Separation between class centres <span class="iddm-control-value" data-iddm-out="separation">2.2</span></label>
+                <label class="iddm-control-label" for="iddm-separation">Distance between centres <span class="iddm-control-value" data-iddm-out="separation">2.2</span></label>
                 <input id="iddm-separation" class="iddm-range" type="range" min="0" max="6" step="0.1" value="2.2" data-iddm-input="separation" />
               </div>
               <div>
-                <label class="iddm-control-label" for="iddm-boundary">Boundary position <span class="iddm-control-value" data-iddm-out="boundary">1.1</span></label>
-                <input id="iddm-boundary" class="iddm-range" type="range" min="-3" max="8" step="0.1" value="1.1" data-iddm-input="boundary" />
+                <label class="iddm-control-label" for="iddm-boundary">Threshold <span class="iddm-control-value" data-iddm-out="boundary">1.1</span></label>
+                <input id="iddm-boundary" class="iddm-range" type="range" min="-3" max="8" step="0.05" value="1.1" data-iddm-input="boundary" />
               </div>
               <div class="iddm-button-row">
-                <button type="button" class="iddm-button" data-iddm-action="optimal">Move boundary to where the curves cross</button>
+                <button type="button" class="iddm-button" data-iddm-action="optimal">Set threshold to the midpoint</button>
               </div>
             </div>
 
             <svg class="iddm-svg" viewBox="0 0 540 176" role="img" aria-labelledby="iddm-explorer-title iddm-explorer-desc">
-              <title id="iddm-explorer-title">Two class densities, their overlap, and the errors of one boundary</title>
-              <desc id="iddm-explorer-desc">Class A is centred at zero and class B at the chosen separation. The region under both curves is shaded as the overlap. A vertical boundary labels everything to its left as A. The part of A to the right of the boundary is the missed mass; the part of B to its left is the admitted mass.</desc>
+              <title id="iddm-explorer-title">Conditional densities of the reading from A and B</title>
+              <desc id="iddm-explorer-desc">Grey marks the area under both curves. A readings to the right of the threshold and B readings to its left are misclassified. The two shaded error areas have equal weight in a batch with equally likely sources.</desc>
               <path d="M30,150 L30,150 L34.1,150 L38.2,150 L42.3,150 L46.3,150 L50.4,150 L54.5,150 L58.6,150 L62.7,150 L66.8,150 L70.8,150 L74.9,150 L79,150 L83.1,150 L87.2,150 L91.3,150 L95.3,150 L99.4,150 L103.5,150 L107.6,150 L111.7,150 L115.8,150 L119.8,150 L123.9,150 L128,150 L132.1,150 L136.2,149.9 L140.3,149.9 L144.3,149.9 L148.4,149.8 L152.5,149.7 L156.6,149.6 L160.7,149.5 L164.8,149.3 L168.8,149 L172.9,148.6 L177,148.1 L181.1,147.4 L185.2,146.5 L189.2,145.5 L193.3,144.1 L197.4,142.4 L201.5,140.4 L205.6,137.9 L209.7,135 L213.8,131.6 L217.8,127.7 L221.9,123.3 L226,118.4 L230.1,113.1 L234.2,107.3 L238.3,101.3 L242.3,98.9 L246.4,105 L250.5,110.9 L254.6,116.4 L258.7,121.5 L262.8,126.1 L266.8,130.2 L270.9,133.8 L275,136.8 L279.1,139.5 L283.2,141.7 L287.3,143.5 L291.3,145 L295.4,146.2 L299.5,147.1 L303.6,147.8 L307.7,148.4 L311.8,148.8 L315.8,149.2 L319.9,149.4 L324,149.6 L328.1,149.7 L332.2,149.8 L336.3,149.9 L340.3,149.9 L344.4,149.9 L348.5,150 L352.6,150 L356.7,150 L360.8,150 L364.8,150 L368.9,150 L373,150 L377.1,150 L381.2,150 L385.3,150 L389.3,150 L393.4,150 L397.5,150 L401.6,150 L405.7,150 L409.7,150 L413.8,150 L417.9,150 L422,150 L426.1,150 L430.2,150 L434.3,150 L438.3,150 L442.4,150 L446.5,150 L450.6,150 L454.7,150 L458.8,150 L462.8,150 L466.9,150 L471,150 L475.1,150 L479.2,150 L483.3,150 L487.3,150 L491.4,150 L495.5,150 L499.6,150 L503.7,150 L507.8,150 L511.8,150 L515.9,150 L520,150 L520,150 Z" class="iddm-area iddm-area--overlap" data-iddm="overlap" />
               <path d="M241.1,150 L241.1,96.9 L243.4,100.5 L245.7,104 L248.1,107.4 L250.4,110.7 L252.7,113.9 L255,117 L257.3,119.9 L259.7,122.7 L262,125.3 L264.3,127.7 L266.6,130 L269,132.1 L271.3,134.1 L273.6,135.9 L275.9,137.5 L278.3,139 L280.6,140.3 L282.9,141.5 L285.2,142.6 L287.6,143.6 L289.9,144.5 L292.2,145.2 L294.5,145.9 L296.9,146.5 L299.2,147 L301.5,147.5 L303.8,147.9 L306.2,148.2 L308.5,148.5 L310.8,148.7 L313.1,149 L315.5,149.1 L317.8,149.3 L320.1,149.4 L322.4,149.5 L324.8,149.6 L327.1,149.7 L329.4,149.7 L331.7,149.8 L334.1,149.8 L336.4,149.9 L338.7,149.9 L341,149.9 L343.3,149.9 L345.7,149.9 L348,150 L350.3,150 L352.6,150 L355,150 L357.3,150 L359.6,150 L361.9,150 L364.3,150 L366.6,150 L368.9,150 L371.2,150 L373.6,150 L375.9,150 L378.2,150 L380.5,150 L382.9,150 L385.2,150 L387.5,150 L389.8,150 L392.2,150 L394.5,150 L396.8,150 L399.1,150 L401.5,150 L403.8,150 L406.1,150 L408.4,150 L410.8,150 L413.1,150 L415.4,150 L417.7,150 L420.1,150 L422.4,150 L424.7,150 L427,150 L429.4,150 L431.7,150 L434,150 L436.3,150 L438.6,150 L441,150 L443.3,150 L445.6,150 L447.9,150 L450.3,150 L452.6,150 L454.9,150 L457.2,150 L459.6,150 L461.9,150 L464.2,150 L466.5,150 L468.9,150 L471.2,150 L473.5,150 L475.8,150 L478.2,150 L480.5,150 L482.8,150 L485.1,150 L487.5,150 L489.8,150 L492.1,150 L494.4,150 L496.8,150 L499.1,150 L501.4,150 L503.7,150 L506.1,150 L508.4,150 L510.7,150 L513,150 L515.4,150 L517.7,150 L520,150 L520,150 Z" class="iddm-area iddm-area--missed" data-iddm="missed" />
               <path d="M30,150 L30,150 L31.8,150 L33.5,150 L35.3,150 L37,150 L38.8,150 L40.6,150 L42.3,150 L44.1,150 L45.8,150 L47.6,150 L49.3,150 L51.1,150 L52.9,150 L54.6,150 L56.4,150 L58.1,150 L59.9,150 L61.7,150 L63.4,150 L65.2,150 L66.9,150 L68.7,150 L70.5,150 L72.2,150 L74,150 L75.7,150 L77.5,150 L79.3,150 L81,150 L82.8,150 L84.5,150 L86.3,150 L88,150 L89.8,150 L91.6,150 L93.3,150 L95.1,150 L96.8,150 L98.6,150 L100.4,150 L102.1,150 L103.9,150 L105.6,150 L107.4,150 L109.2,150 L110.9,150 L112.7,150 L114.4,150 L116.2,150 L117.9,150 L119.7,150 L121.5,150 L123.2,150 L125,150 L126.7,150 L128.5,150 L130.3,150 L132,150 L133.8,150 L135.5,150 L137.3,149.9 L139.1,149.9 L140.8,149.9 L142.6,149.9 L144.3,149.9 L146.1,149.9 L147.9,149.8 L149.6,149.8 L151.4,149.8 L153.1,149.7 L154.9,149.7 L156.6,149.6 L158.4,149.6 L160.2,149.5 L161.9,149.4 L163.7,149.3 L165.4,149.2 L167.2,149.1 L169,149 L170.7,148.8 L172.5,148.6 L174.2,148.4 L176,148.2 L177.8,148 L179.5,147.7 L181.3,147.4 L183,147 L184.8,146.6 L186.5,146.2 L188.3,145.7 L190.1,145.2 L191.8,144.6 L193.6,144 L195.3,143.3 L197.1,142.6 L198.9,141.7 L200.6,140.8 L202.4,139.9 L204.1,138.8 L205.9,137.7 L207.7,136.5 L209.4,135.2 L211.2,133.8 L212.9,132.3 L214.7,130.8 L216.5,129.1 L218.2,127.3 L220,125.5 L221.7,123.5 L223.5,121.5 L225.2,119.4 L227,117.2 L228.8,114.9 L230.5,112.5 L232.3,110 L234,107.5 L235.8,104.9 L237.6,102.3 L239.3,99.6 L241.1,96.9 L241.1,150 Z" class="iddm-area iddm-area--admitted" data-iddm="admitted" />
@@ -124,36 +124,36 @@
             </svg>
 
             <output class="iddm-readout" for="iddm-separation iddm-boundary">
-              <span><span class="iddm-swatch iddm-swatch--missed" aria-hidden="true"></span>Missed (A labelled B) <strong data-iddm-out="missed">13.6%</strong></span>
-              <span><span class="iddm-swatch iddm-swatch--admitted" aria-hidden="true"></span>Admitted (B labelled A) <strong data-iddm-out="admitted">13.6%</strong></span>
-              <span>Total <strong data-iddm-out="total">27.1%</strong></span>
+              <span><span class="iddm-swatch iddm-swatch--missed" aria-hidden="true"></span>A labelled B <strong data-iddm-out="missed">13.6%</strong></span>
+              <span><span class="iddm-swatch iddm-swatch--admitted" aria-hidden="true"></span>B labelled A <strong data-iddm-out="admitted">13.6%</strong></span>
+              <span>Sum of rates <strong data-iddm-out="total">27.1%</strong></span>
               <span><span class="iddm-swatch iddm-swatch--overlap" aria-hidden="true"></span>Overlap <var>&eta;</var> <strong data-iddm-out="eta">27.1%</strong></span>
+              <span>Error probability (equal priors) <strong data-iddm-out="risk">13.6%</strong></span>
             </output>
-            <p class="iddm-verdict" data-iddm-out="verdict" aria-live="polite">This boundary reaches the minimum. No boundary does better than the overlap.</p>
+            <p class="iddm-verdict" data-iddm-out="verdict" aria-live="polite">The midpoint minimises the sum of the two rates.</p>
             <figcaption>
-              Class A is a normal distribution centred at 0 and class B the same shape centred at the separation, both with unit spread. The bounded shape is triangular with half-width 2, so its classes stop sharing mass once the separation reaches 4. Total error is the sum of the two error rates; it never falls below the overlap.
+              Both curves have area one. The normal distributions have standard deviation 1. The triangular distributions extend 2 units either side of their centres. The readouts include tails beyond the plot and round each value independently.
             </figcaption>
           </figure>
 
-          <p class="essay-body">Four things to try:</p>
-          <ol class="essay-body iddm-steps">
-            <li><strong>Move the boundary.</strong> The two error areas trade against each other, and their sum never drops below the overlap, as Theorem 1 states.</li>
-            <li><strong>Find the minimum.</strong> The total is smallest where the two curves cross. There, every point is given to the class with the larger density, and the error is exactly the grey area.</li>
-            <li><strong>Set the separation to 0.</strong> The classes are identical, the overlap is 100%, and every boundary has a total error of exactly 100%. The boundary can choose which class to fail but cannot do better than chance.</li>
-            <li><strong>Switch to the bounded shape and separate past 4.</strong> The overlap is zero and a perfect boundary exists, even when the classes nearly touch. Normal distributions never reach this point: their tails overlap at every finite separation.</li>
-          </ol>
+          <p class="essay-body">
+            Set the distance to zero. You can move the line and change both conditional rates, yet their sum stays at 100%. Every rule gets half of an equally mixed batch wrong on average. Even knowing the two distributions exactly cannot help you identify the pin.
+          </p>
+          <p class="essay-body">
+            Now choose triangular distributions and set the distance to 5. The largest possible reading from A is 2. The smallest from B is 3. Every threshold from 2 to 3 works perfectly. With normal distributions, the tails always overlap at finite separation.
+          </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="numbers">The overlap in numbers</h2>
+          <h2 class="essay-heading" id="numbers">How to read the numbers</h2>
           <p class="essay-body">
-            For two normal classes with unit spread whose centres are <var>d</var> apart, the overlap is <var>&eta;</var>&nbsp;=&nbsp;2&Phi;(&minus;<var>d</var>/2), where &Phi; is the standard normal distribution function. The separation <var>d</var> is the <var>d&prime;</var> of the article&rsquo;s ROC panel.
+            For two normal distributions with standard deviation 1 and means 0 and <var>d</var>, the midpoint is <var>d</var>/2. Each conditional error there is <var>Φ</var>(−<var>d</var>/2), where <var>Φ</var> is the standard normal distribution function. Adding the two tails gives <var>η</var> = 2<var>Φ</var>(−<var>d</var>/2).
           </p>
           <div class="iddm-table-wrap">
             <table class="iddm-table">
-              <caption>Minimum total error for two unit-spread normal classes</caption>
+              <caption>Normal distributions with equal prior probabilities</caption>
               <thead>
-                <tr><th scope="col">Separation <var>d</var></th><th scope="col">Overlap <var>&eta;</var> (minimum total error)</th><th scope="col">Each error at the optimum</th></tr>
+                <tr><th scope="col">Separation <var>d</var></th><th scope="col">Minimum sum <var>η</var></th><th scope="col">Minimum error probability <var>η</var>/2</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">0</th><td>1.000</td><td>0.500</td></tr>
@@ -166,17 +166,18 @@
             </table>
           </div>
           <p class="essay-body">
-            At <var>d</var>&nbsp;=&nbsp;2.2 the minimum is 0.271: the two errors of 13.6% each at the midpoint of the article&rsquo;s slider, which round separately to 27.2% in total. For two normal classes with equal spread, that midpoint is also the optimal boundary. The overlap shrinks quickly as the classes separate but stays positive at every finite separation.
+            At the initial separation of 2.2, expect about 136 mistakes per 1,000 pins in an equally mixed batch. The figure’s 27.1% is the sum of two rates of about 13.6% each. Adding the rounded values accounts for the difference in the last digit.
           </p>
         </section>
 
         <section class="essay-section">
-          <h2 class="essay-heading" id="route">Route through the module</h2>
-          <ul class="essay-body iddm-steps">
-            <li><a href="./setup/">02 Setup</a> defines the objects: the space of observations, the two classes as probability measures on it, a boundary as a set, and the overlap. A four-point example runs through every definition.</li>
-            <li><a href="./derivation/">03 Derivation</a> proves that every boundary&rsquo;s total error is at least <var>&eta;</var>, that the bound is attained, that it is positive exactly when the classes share mass, and that a generator judged by a boundary inherits the same bound.</li>
-            <li><a href="./limits/">04 Limits</a> states what the theorems do not say: about variation, closeness, separation to infinity, learned boundaries, better features, generator metrics, and concepts.</li>
-          </ul>
+          <h2 class="essay-heading" id="route">Beyond a single threshold</h2>
+          <p class="essay-body">
+            Could a more elaborate rule do better? The <a href="./setup/#example">four-reading example</a> is small enough to <a href="./derivation/#try">try all sixteen rules</a>. The <a href="./derivation/#theorem-1">proof</a> covers any measurable rule, even when the densities cross many times.
+          </p>
+          <p class="essay-body">
+            Suppose a third machine turns out identical pins, all of a diameter that the inspector attributes to A. Every pin passes. How well has the machine reproduced the <em>distribution</em> of A’s output? <a href="./derivation/#theorem-2">Theorem 2</a> connects inspection to that question. <a href="./limits/#concepts">Limits</a> asks who gets to specify the categories.
+          </p>
         </section>
 
       </article>

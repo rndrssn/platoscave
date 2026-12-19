@@ -68,15 +68,15 @@ A portfolio of interactive tools and visualizations about complexity, emergence,
 - **Ambiguous Documents** — How ambiguous product documentation becomes precise enough to test and build. Paired narratively with Module 04 (same epistemic bet, at unit scale).
   - **01 Ambiguous Documents** (`/modules/ambiguity-clarity/`)
   - **02 Document Map** (`/modules/ambiguity-clarity/section-map/`)
-- **Identity and Difference** — Why no boundary between overlapping classes escapes both errors, proved step by step. Formal companion to the article of the same name.
+- **Identity and Difference** — How accurately can a measurement distinguish two sources? Formal companion to the article of the same name.
   - **01 Overview** (`/modules/identity-and-difference/`)
-    - The claim, an interactive overlap explorer, and the overlap of two normal classes in numbers.
+    - Interactive thresholds, conditional error rates and equal-prior error probability.
   - **02 Setup** (`/modules/identity-and-difference/setup/`)
-    - Measurable spaces, classes as probability measures, boundaries, densities against a common measure, overlap, total variation, mutual singularity.
+    - A four-reading gauge illustrates decision regions, densities, overlap, total variation and prior probabilities.
   - **03 Derivation** (`/modules/identity-and-difference/derivation/`)
-    - Proofs that every boundary's total error is at least the overlap, that this is positive exactly when the classes are not mutually singular, and that a generator judged by a boundary inherits the bound; four-point boundary picker.
+    - The minimum sum of conditional errors, its relation to total variation, and a bound for generators subject to an acceptance rule. The interactive table covers all sixteen decisions.
   - **04 Limits** (`/modules/identity-and-difference/limits/`)
-    - What the theorems do not establish: variation, closeness, separation to infinity and heavy tails, measure-zero errors, learned boundaries, feature maps, generator metrics, concepts.
+    - Counterexamples involving measurement, repetition, learning, feature maps, support and the choice of labels.
 
 ### Also on site
 
